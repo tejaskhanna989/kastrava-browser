@@ -23,9 +23,13 @@ on:
         type: boolean
         default: true
       release_version:
-        description: 'Optional tag to publish from this build (e.g. v102.0.1)'
+        description: 'Optional tag to publish from this build (e.g. v102.1.0)'
         type: string
         default: ''
+      prerelease:
+        description: 'Publish as a beta/pre-release'
+        type: boolean
+        default: false
   push:
     tags: ["v*"]
 
@@ -288,9 +292,10 @@ jobs:
           path: artifacts
       - uses: softprops/action-gh-release@v2
         with:
-          name: Kastrava ${{ inputs.release_version || github.ref_name }}
+          name: Kastrava ${{ inputs.release_version || github.ref_name }}${{ inputs.prerelease == true && ' BETA' || '' }}
           tag_name: ${{ inputs.release_version || github.ref_name }}
           target_commitish: ${{ github.sha }}
+          prerelease: ${{ inputs.prerelease == true }}
           overwrite_files: true
           files: |
             artifacts/Kastrava-win/*

@@ -39,8 +39,6 @@
     <string name="checking_key">正在校验账户密钥…</string>
     <string name="activating">正在激活…</string>
     <string name="stopping">正在停止 Premium…</string>
-
-    <string name="search_premium_only">该搜索属于 Premium 功能</string>
     <string name="applies_to_tabs">对标签页生效</string>
     <string name="up_to_date">已是最新。</string>
     <string name="checking">正在检查…</string>

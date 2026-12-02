@@ -20,8 +20,12 @@ fs.rmSync(output, { recursive: true, force: true });
 fs.cpSync(source, output, { recursive: true });
 
 const indexPath = path.join(output, 'index.html');
+const sourceVersionPath = path.join(source, 'version.json');
+const sourceVersion = fs.existsSync(sourceVersionPath)
+  ? JSON.parse(fs.readFileSync(sourceVersionPath, 'utf8')).version
+  : null;
 let html = fs.readFileSync(indexPath, 'utf8');
-html = html.replace(/102\.0(?:\.\d+)?/g, version);
+if (sourceVersion) html = html.replaceAll(sourceVersion, version);
 html = html.replace('Linux · Windows · Android', 'Linux · Windows · macOS · Android');
 html = html.replace('Linux (Arch, Debian/Ubuntu, AppImage, Fedora), Windows (installer and portable) and Android (APK). No macOS build yet.', 'Linux (Arch, Debian/Ubuntu, AppImage, Fedora), Windows (installer and portable), macOS (DMG) and Android (APK).');
 fs.writeFileSync(indexPath, html);
@@ -31,11 +35,12 @@ if (fs.existsSync(versionPath)) {
   const metadata = JSON.parse(fs.readFileSync(versionPath, 'utf8'));
   const [major, minor, patch] = version.split('.').map(Number);
   metadata.version = version;
+  metadata.channel = 'stable';
   metadata.version_code = major * 10000 + minor * 100 + patch;
   metadata.url = `https://kastrava.in/dl/kastrava_${version}_amd64.deb`;
   metadata.apk_url = `https://kastrava.in/dl/Kastrava-${version}.apk`;
   metadata.apk_size = fs.statSync(apk).size;
-  metadata.notes = String(metadata.notes || '').replace(/\d+\.\d+\.\d+/g, version);
+  metadata.notes = String(metadata.notes || '').replace(sourceVersion || /\d+\.\d+\.\d+/g, version);
   metadata.date = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(versionPath, `${JSON.stringify(metadata, null, 2)}\n`);
 }

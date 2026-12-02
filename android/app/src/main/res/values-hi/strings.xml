@@ -39,8 +39,6 @@
     <string name="checking_key">खाते की कुंजी जाँची जा रही है…</string>
     <string name="activating">सक्रिय किया जा रहा है…</string>
     <string name="stopping">Premium बंद किया जा रहा है…</string>
-
-    <string name="search_premium_only">यह खोज Premium की है</string>
     <string name="applies_to_tabs">टैब पर लागू होता है</string>
     <string name="up_to_date">अप-टू-डेट है।</string>
     <string name="checking">जाँच रहे हैं...</string>

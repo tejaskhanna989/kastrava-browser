@@ -39,8 +39,6 @@
     <string name="checking_key">Konto-Key wird geprüft …</string>
     <string name="activating">Wird aktiviert …</string>
     <string name="stopping">Premium wird beendet …</string>
-
-    <string name="search_premium_only">Diese Suche gehört zu Premium</string>
     <string name="applies_to_tabs">Gilt für Tabs</string>
     <string name="up_to_date">Auf dem neuesten Stand.</string>
     <string name="checking">Wird geprüft …</string>

@@ -3,16 +3,14 @@ package pp.ua.kastrava
 import android.content.Context
 import androidx.preference.PreferenceManager
 
-/**
- * User settings. Free ships KastravaSearch + DuckDuckGo and one light/dark
- * theme pair; Premium unlocks Brave/Google/Ecosia and accent themes —
- * same split as the desktop free/Premium FAQ.
- */
+/** User settings shared by the Android browser UI. */
 class Prefs(context: Context) {
     private val p = PreferenceManager.getDefaultSharedPreferences(context)
 
     var engine: String
-        get() = p.getString("engine", "kastrava") ?: "kastrava"
+        get() = (p.getString("engine", "duckduckgo") ?: "duckduckgo").let {
+            if (it == "kastrava") "duckduckgo" else it
+        }
         set(v) { p.edit().putString("engine", v).apply() }
 
     var theme: String
@@ -178,49 +176,23 @@ class Prefs(context: Context) {
         set(v) { p.edit().putInt("session_active", v).apply() }
 
     companion object {
-        const val KASTRA_SEARCH = "https://search.kastrava.in/search?q="
-        // KastravaSearch (SearXNG) picks the result language from the
-        // requester's IP when none is given. The RU build pins it to Russian
-        // so results match the UI regardless of where the device is.
-        private val SEARCH_LANG_SUFFIX =
-            if (BuildConfig.SEARCH_LANG.isEmpty()) "" else "&language=" + BuildConfig.SEARCH_LANG
         val ENGINES = mapOf(
-            "kastrava" to ("KastravaSearch" to KASTRA_SEARCH),
             "duckduckgo" to ("DuckDuckGo" to "https://duckduckgo.com/?q="),
-            "brave" to ("Brave" to "https://search.brave.com/search?q="),
+            "brave" to ("Brave Search" to "https://search.brave.com/search?q="),
             "google" to ("Google" to "https://www.google.com/search?q="),
             "ecosia" to ("Ecosia" to "https://www.ecosia.org/search?q="),
             "custom" to ("Custom" to ""),
         )
-        val FREE_ENGINES = setOf("kastrava", "duckduckgo", "custom")
-
-        fun searchUrl(engine: String, premium: Boolean, query: String, custom: String = ""): String {
+        fun searchUrl(engine: String, query: String, custom: String = ""): String {
             if (engine == "custom") {
-                val t = custom.trim()
-                if (t.isNotEmpty() && (premium || !customIsPremium(t))) {
-                    return if (t.contains("%s")) t.replace("%s", query) else t + query
+                val template = custom.trim()
+                if (template.isNotEmpty()) {
+                    return if (template.contains("%s")) template.replace("%s", query) else template + query
                 }
-                return KASTRA_SEARCH + query + SEARCH_LANG_SUFFIX
             }
-            val key = if (!premium && engine !in FREE_ENGINES) "kastrava" else engine
-            val base = ENGINES[key]?.second ?: KASTRA_SEARCH
-            // Pin the result language only for KastravaSearch; other engines
-            // follow their own locale handling.
-            val suffix = if (base == KASTRA_SEARCH) SEARCH_LANG_SUFFIX else ""
-            return base + query + suffix
+            val base = ENGINES[engine]?.second ?: ENGINES.getValue("duckduckgo").second
+            return base + query
         }
 
-        /** True when a custom template points at a Premium engine's domain. */
-        fun customIsPremium(template: String): Boolean {
-            return try {
-                val h = android.net.Uri.parse(template.trim()).host?.lowercase() ?: return false
-                h == "search.brave.com" || h == "brave.com" ||
-                    h == "ecosia.org" || h == "www.ecosia.org" ||
-                    h == "google.com" || h.startsWith("google.") || h.endsWith(".google.com") ||
-                    (h.startsWith("www.google.") || h.startsWith("maps.google."))
-            } catch (e: Exception) {
-                false
-            }
-        }
     }
 }

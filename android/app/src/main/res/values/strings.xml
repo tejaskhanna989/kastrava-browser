@@ -60,8 +60,6 @@
     <string name="demo_marble_msg">Keep the marble on the track until the finish line to process cancellation.</string>
     <string name="demo_cancelled">Premium cancelled — subscription ended.</string>
     <string name="demo_marble_failed">Cancellation aborted.</string>
-
-    <string name="search_premium_only">That search belongs to Premium</string>
     <string name="applies_to_tabs">Applies to tabs</string>
     <string name="up_to_date">Up to date.</string>
     <string name="checking">Checking...</string>

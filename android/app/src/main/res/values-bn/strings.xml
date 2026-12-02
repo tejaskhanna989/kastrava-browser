@@ -39,8 +39,6 @@
     <string name="checking_key">অ্যাকাউন্টের কী যাচাই হচ্ছে…</string>
     <string name="activating">অ্যাকটিভেট হচ্ছে…</string>
     <string name="stopping">Premium বন্ধ হচ্ছে…</string>
-
-    <string name="search_premium_only">সেই সার্চটি Premium-এর</string>
     <string name="applies_to_tabs">ট্যাবে প্রযোজ্য</string>
     <string name="up_to_date">আপডেটেড।</string>
     <string name="checking">যাচাই হচ্ছে...</string>

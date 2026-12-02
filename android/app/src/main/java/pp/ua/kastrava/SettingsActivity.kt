@@ -27,15 +27,12 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_settings)
 
         val engineGroup: RadioGroup = findViewById(R.id.engineGroup)
-        val premium = app.license.status().activated
         Prefs.ENGINES.forEach { (key, meta) ->
             val (name, _) = meta
-            val locked = !premium && key !in Prefs.FREE_ENGINES
             val rb = RadioButton(this).apply {
-                text = if (locked) "$name (Premium)" else name
+                text = name
                 tag = key
                 isChecked = app.prefs.engine == key
-                isEnabled = !locked
             }
             engineGroup.addView(rb)
         }
@@ -56,9 +53,6 @@ class SettingsActivity : AppCompatActivity() {
             if (!focused) {
                 val t = (v as EditText).text.toString().trim()
                 app.prefs.customEngine = t
-                if (t.isNotEmpty() && Prefs.customIsPremium(t) && !app.license.status().activated) {
-                    Toast.makeText(this, getString(R.string.search_premium_only), Toast.LENGTH_SHORT).show()
-                }
             }
         }
 

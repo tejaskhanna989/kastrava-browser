@@ -3,7 +3,7 @@ const fs = require('fs')
 const path = require('path')
 
 const DEFAULTS = {
-  searchEngine: 'kastravasearch',
+  searchEngine: 'duckduckgo',
   customEngine: '',
   accent: '#4fc3f7',
   theme: '',
@@ -87,7 +87,6 @@ const DEFAULTS = {
   askDlLoc: 'off',
   dlDir: '',
   proxy: { enabled: false, type: 'socks5', host: '', port: '' },
-  migrateKs: ''
 }
 
 const PREFS_KEYS = ['hwAcc', 'dnt', 'doh']
@@ -143,13 +142,15 @@ function createSettingsBackend({ all, run }) {
         cache[k] = stored[k]
       }
     }
-    if (cache.migrateKs !== '1' && cache.searchEngine !== 'kastravasearch') {
-      cache.searchEngine = 'kastravasearch'
-      cache.migrateKs = '1'
-      if (run) {
-        run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ['searchEngine', JSON.stringify(cache.searchEngine)])
-        run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ['migrateKs', JSON.stringify('1')])
-      }
+    // Existing profiles that used the retired KastravaSearch provider move
+    // to DuckDuckGo. Preserve every other user's chosen provider unchanged.
+    if (cache.searchEngine === 'kastravasearch') {
+      cache.searchEngine = 'duckduckgo'
+      if (run) run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ['searchEngine', JSON.stringify(cache.searchEngine)])
+    }
+    if (Object.prototype.hasOwnProperty.call(cache, 'migrateKs')) {
+      delete cache.migrateKs
+      if (run) run('DELETE FROM settings WHERE key = ?', ['migrateKs'])
     }
     return Object.assign({}, cache)
   }

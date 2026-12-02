@@ -39,8 +39,6 @@
     <string name="checking_key">Sprawdzanie klucza konta…</string>
     <string name="activating">Aktywowanie…</string>
     <string name="stopping">Zatrzymywanie Premium…</string>
-
-    <string name="search_premium_only">To wyszukiwanie należy do Premium</string>
     <string name="applies_to_tabs">Dotyczy kart</string>
     <string name="up_to_date">Wszystko aktualne.</string>
     <string name="checking">Sprawdzanie…</string>

@@ -39,8 +39,6 @@
     <string name="checking_key">Accountsleutel controleren…</string>
     <string name="activating">Activeren…</string>
     <string name="stopping">Premium stoppen…</string>
-
-    <string name="search_premium_only">Die zoekopdracht hoort bij Premium</string>
     <string name="applies_to_tabs">Geldt voor tabbladen</string>
     <string name="up_to_date">Up-to-date.</string>
     <string name="checking">Controleren…</string>

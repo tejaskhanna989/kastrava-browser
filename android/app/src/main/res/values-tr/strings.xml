@@ -39,8 +39,6 @@
     <string name="checking_key">Hesap anahtarı denetleniyor…</string>
     <string name="activating">Etkinleştiriliyor…</string>
     <string name="stopping">Premium durduruluyor…</string>
-
-    <string name="search_premium_only">Bu arama Premium\'a ait</string>
     <string name="applies_to_tabs">Sekmelere uygulanır</string>
     <string name="up_to_date">Güncel.</string>
     <string name="checking">Denetleniyor…</string>

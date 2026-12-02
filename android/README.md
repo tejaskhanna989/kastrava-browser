@@ -6,7 +6,7 @@ license server.
 
 ## What it is (v1)
 
-- Tabbed browser (WebView): omnibox, home with KastravaSearch default,
+- Tabbed browser (WebView): omnibox, home with DuckDuckGo default,
   back/forward/reload, tab list, external-scheme delegation.
 - Tracker/ad blocking at the network layer from the same EasyList +
   EasyPrivacy + Fanboy Cookiemonster sources as desktop (host rules,
@@ -18,8 +18,8 @@ license server.
 - Premium: same `KAS2-…` machine-code format (`android|abi|android-id`
   hashed — the server treats `machine_id` as opaque), same
   `POST /api/activate`, Ed25519 signature verified on-device with the same
-  kastrasoft public key. Free ships KastravaSearch + DuckDuckGo;
-  Premium unlocks Brave/Google/Ecosia.
+  kastrasoft public key. Search providers (DuckDuckGo, Brave Search, Google,
+  Ecosia and custom URLs) are available without a license.
 
 ## Build
 

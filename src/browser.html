@@ -202,7 +202,6 @@ body.no-logo .ntp-logo,body.no-logo .ntp-brand{display:none}
 .ant-switch input:checked + .slider{background:var(--accent)}
 .ant-switch input:focus-visible + .slider{box-shadow:0 0 0 2px var(--c-bg),0 0 0 4px var(--accent)}
 .ant-switch input:checked + .slider:before{transform:translateX(1.6em);width:2em;height:2em;bottom:0}
-.pro-badge{font-size:10px;background:rgba(255,255,255,.1);color:var(--accent);padding:2px 8px;border-radius:10px;margin-left:8px;border:1px solid var(--accent)}
 .btn-sm{padding:6px 14px;border:none;border-radius:var(--radius-sm);cursor:pointer;font-size:12px;font-family:inherit;transition:background .15s}
 .btn-danger{background:rgba(242,139,130,.15);color:#f28b82}
 .btn-danger:hover{background:rgba(242,139,130,.25)}
@@ -298,6 +297,43 @@ body.no-bookmarks #bm-bar{display:none!important}
 .setup-pv-tab{flex:1;height:26px;border-radius:6px 6px 0 0;background:#e8edf3}
 .setup-pv-tab.active{background:#fff;border-top:2px solid #1a73e8}
 .setup-pv-url{flex:2;height:26px;border-radius:13px;background:#fff;border:1px solid #e3e9f0}
+/* Golden Gate Setup Assistant: full-bleed Bay sunset with a quiet Liquid Glass panel. */
+.setup-wizard{isolation:isolate;background:linear-gradient(180deg,#f7c59f 0%,#edae9a 27%,#bd9cb0 58%,#738eaa 100%);color:#26272b;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.setup-wizard:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 25%,rgba(255,246,222,.72),transparent 33%),linear-gradient(180deg,transparent 53%,rgba(55,83,107,.24) 54%,rgba(38,65,92,.42) 100%)}
+.setup-ambient .o1{width:48vmax;height:48vmax;left:10%;top:-28vmax;background:radial-gradient(circle,rgba(255,240,202,.53),transparent 68%);filter:blur(34px)}
+.setup-ambient .o2{width:54vmax;height:38vmax;right:-14%;bottom:-25vmax;background:radial-gradient(circle,rgba(255,139,111,.42),transparent 68%);filter:blur(42px)}
+.setup-golden-gate{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.8}
+.setup-card{width:min(92vw,700px);max-width:700px;max-height:calc(100vh - 40px);overflow-y:auto;margin-block:auto;padding:26px 38px 22px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:#24252a}
+.setup-card>*{position:relative;z-index:1}
+.setup-grid{flex-direction:column;gap:12px;align-items:center;text-align:center;margin:4px 0}
+.setup-art{flex:none;width:104px;height:104px;margin:0 auto}
+.setup-art svg{width:88px;max-width:88px;height:80px;filter:drop-shadow(0 6px 14px rgba(95,84,105,.14))}
+.setup-body{width:100%;max-width:470px}
+.setup-name{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif!important;color:#222329!important;font-weight:650!important;letter-spacing:-.035em!important}
+.setup-sub,.setup-beta{color:#6d6e75}
+.setup-sub{font-size:14px;line-height:1.55}
+.setup-beta span{background:rgba(255,255,255,.58);color:#ab4d40}
+.setup-foot{margin-top:22px;padding-top:10px;border:0}
+.setup-eng{background:rgba(255,255,255,.16);color:#292a30;border:1px solid rgba(68,73,84,.22);border-radius:9px;box-shadow:none;font-weight:600}
+.setup-eng:hover{border-color:rgba(189,79,62,.55);background:rgba(255,255,255,.46);box-shadow:none}
+.setup-eng.sel{border-color:#c95140;background:rgba(255,255,255,.52);box-shadow:inset 0 0 0 1px rgba(201,81,64,.18)}
+.setup-eng small{color:#74757c}
+.setup-btn{background:#d9604d;color:white;border-radius:10px;padding:10px 24px;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;box-shadow:0 2px 5px rgba(137,65,54,.2)}
+.setup-btn:hover{background:#c95140;box-shadow:0 5px 14px rgba(137,65,54,.24)}
+.setup-skip{color:#62636b}
+.setup-skip:hover{color:#292a30;background:rgba(255,255,255,.45)}
+.setup-steps{gap:7px;margin-bottom:20px}
+.setup-dot{width:6px;height:6px;border-radius:50%;background:rgba(69,73,83,.2)}
+.setup-dot.on{background:#d9604d}
+.setup-priv{text-align:left;color:#6d6e75;line-height:1.9}
+.setup-priv b{color:#303137}
+.setup-priv .ok{color:#d9604d}
+.setup-mini{background:rgba(255,255,255,.55);border-color:rgba(77,79,89,.18);border-radius:8px;color:#383940}
+.setup-mini.sel{background:#d9604d;border-color:#d9604d;color:#fff}
+.setup-preview{background:rgba(255,255,255,.4);border-color:rgba(77,79,89,.15)}
+.setup-pv-tab{background:rgba(255,255,255,.48)}.setup-pv-tab.active{background:#fff;border-top-color:#d9604d}.setup-pv-url{background:rgba(255,255,255,.72);border-color:rgba(77,79,89,.12)}
+@media(max-width:600px){.setup-card{padding:20px 18px 16px}.setup-art{height:76px}.setup-grid{gap:8px}.setup-foot{margin-top:16px;padding-top:8px}.setup-engines{gap:8px}}
+@media(prefers-reduced-motion:reduce){.setup-wizard.visible .setup-card,.setup-card>*{animation:none!important}}
 #zoomTip{position:fixed;bottom:48px;left:50%;transform:translateX(-50%);background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:6px 16px;font-size:13px;z-index:9999;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,.3);opacity:0}
 #toast{position:fixed;bottom:56px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:9px 18px;font-size:13px;color:var(--c-text);z-index:10000;transition:opacity .2s,transform .2s;opacity:0;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.35);max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -636,11 +672,6 @@ body.vtabs-collapsed .vtabs-new{border-style:solid}
 
 <div class="workspaces-bar" id="workspaces-bar"></div>
 <div class="command-palette" id="command-palette"><input class="cp-input" id="cp-input" data-i18n-ph="cmdPh" placeholder="Type a command..."><div class="cp-list" id="cp-list"></div></div>
-<div class="ag-page" id="localhost-page" style="display:none">
-  <div style="padding:20px;border-bottom:1px solid var(--c-border)"><h2>Localhost</h2><span style="font-size:11px;color:var(--c-text2)">On-device webapps — localhost:3000-9000</span></div>
-  <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px" id="localhost-grid"></div>
-  <div style="padding:12px 16px;display:flex;gap:8px"><input id="localhost-custom" placeholder="localhost:3000" style="flex:1;padding:8px 12px;border-radius:20px;border:none;background:var(--c-omni);color:var(--c-text);font-size:13px;outline:none"><button id="localhost-go" style="padding:8px 18px;border:none;border-radius:20px;background:var(--accent);color:#202124;font-size:12px;cursor:pointer;font-weight:500" data-i18n="open">Open</button></div>
-</div>
 
 <div class="drawer-backdrop" id="sp-backdrop"></div>
 <div class="drawer-backdrop" id="settings-backdrop"></div>
@@ -699,7 +730,7 @@ body.vtabs-collapsed .vtabs-new{border-style:solid}
     </div>
   </div>
 </div>
-<div class="setup-wizard" id="setup-wizard"><div class="setup-ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="stars"></div><div class="vig"></div></div><div class="setup-card" id="setup-card"></div></div>
+<div class="setup-wizard" id="setup-wizard"><div class="setup-ambient" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="stars"></div><div class="vig"></div></div><svg class="setup-golden-gate" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="gg-water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#607f9b" stop-opacity=".08"/><stop offset="1" stop-color="#193c61" stop-opacity=".46"/></linearGradient></defs><path d="M0 556 Q180 496 360 550 T720 539 T1080 550 T1440 515 V900 H0Z" fill="url(#gg-water)"/><path d="M0 594 Q220 549 420 586 T850 584 T1440 564" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/><path d="M0 628 Q270 596 520 626 T1030 618 T1440 600" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/><path d="M0 538 Q105 478 215 501 L286 547 H0Z" fill="#425b71" fill-opacity=".25"/><path d="M1120 536 Q1240 474 1440 495 V556Z" fill="#425b71" fill-opacity=".24"/><g fill="none" stroke="#cb5548" stroke-linecap="round" stroke-linejoin="round"><path d="M170 535 C300 455 444 460 565 525 M565 525 C724 439 902 452 1040 530" stroke-width="7"/><path d="M566 365 V574 M1040 376 V570" stroke-width="18"/><path d="M536 365 H596 M1009 376 H1071" stroke-width="11"/><path d="M170 534 H1270" stroke-width="8"/><path d="M246 516 V558 M330 500 V558 M414 493 V558 M498 509 V558 M646 505 V565 M730 490 V565 M814 484 V565 M898 499 V565 M1120 510 V558 M1200 523 V558" stroke-width="3" stroke-opacity=".82"/></g><path d="M0 560 Q220 547 430 565 T850 562 T1440 548" fill="none" stroke="#374f68" stroke-opacity=".45" stroke-width="12"/></svg><div class="setup-card" id="setup-card"></div></div>
 <div class="radar-panel" id="radar-panel">
   <div class="radar-header">
     <span class="t" data-i18n="trackingRadar">Tracking Radar</span>
@@ -744,7 +775,7 @@ function isBlank(u){return!u||u==="about:newtab"||u==="about:localhost"||u==="ab
 function err(fn,e){console.error("[Kastrava]",fn,e)}
 var tabs=[];var tabMap={};var activeTab=null;var tabIdCounter=0;
 var agDownloads=[];var agIdMap={};var bookmarkUrls=new Set();
-var settings={setupDone:"1",searchEngine:"duckduckgo",accent:"#1a73e8",fontSize:"12",reduceAnimations:"off",hwAcc:"on",dnt:"on",tracking:"strict",suggest:"off",bookmarkBar:"auto",startup:"last",confirmClose:"off",historyEnabled:"on",bookmarksEnabled:"on",cookies:"off",lang:"en",location:"block",zoom:"100",uiRadius:"medium",speedDial:"comfortable",showHomeBtn:"off",showCopyBtn:"on",showNtpClock:"on",showNtpLogo:"on",tabLayout:"horizontal",vtabsCollapsed:"off",shortcuts:{},uiStyle:"chrome",sleepTabs:"off",siteShields:{},jsGlobal:"on",adblock:"on",images:"off",webrtcMode:"disable",doh:"off",proxy:{enabled:false},startupUrls:"",showFullUrls:"off",ntpQuick:"on",ntpSearch:"on",ntpBg:"default",ntpTiles:"8",tabFavicons:"on",clearHistoryOnExit:"off",historyKeep:"0",maxTabs:"0",askDlLoc:"off",dlDir:"",maxSuggestions:"8",launchMaximized:"off",sendReferrer:"off",cursorFx:"off",cursorFxMode:"color",cursorFxColor:"#1a73e8",cursorFxForce:"medium",cursorFxSize:"medium",blobFx:"off",blobColor:"#1a73e8",blobCount:"3",blobSize:"medium",blobOpacity:"0.6",blobShape:"circle",glassFx:"off",glassColor:"#1a73e8",glassShape:"sphere",glassSize:"medium",glassOpacity:"0.5",particleFx:"off",particleColor:"#1a73e8",particleSize:"medium",particleDensity:"medium",clickSparkFx:"off",clickSparkColor:"#ffffff",clickSparkSize:"medium",clickSparkCount:"8",clickSparkDuration:"400",pixelTrailFx:"off",pixelTrailColor:"#ffffff",pixelTrailGrid:"medium",pixelTrailTrail:"medium",ribbonsFx:"off",ribbonsColor:"#1a73e8",ribbonsThickness:"medium",ribbonsPoints:"50",cursorStyle:"system",cursorStyleColor:"#ffffff",customThemes:[],customLogo:"",customWallpaper:"",proximaLogo:"",bankSecur:"on",bankDelaySec:45,customBankDomains:[],customToolbarOrder:null,aiEnabled:"off",aiProvider:"ollama",aiApiKey:"",aiApiBase:"http://127.0.0.1:11434",aiModel:"llama3",tabSuspender:"off",tabSuspendMins:"30",forceDarkMode:"off",passGenerator:"off",autoFillForms:"off",pageTranslate:"off",pageSummarize:"off",mouseGestures:"off",tabColoring:"off"};
+var settings={setupDone:"1",searchEngine:"duckduckgo",accent:"#1a73e8",fontSize:"12",reduceAnimations:"off",hwAcc:"on",dnt:"on",tracking:"strict",suggest:"off",bookmarkBar:"auto",startup:"last",confirmClose:"off",historyEnabled:"on",bookmarksEnabled:"on",cookies:"off",lang:"en",location:"block",zoom:"100",uiRadius:"medium",speedDial:"comfortable",showHomeBtn:"off",showCopyBtn:"on",showNtpClock:"on",showNtpLogo:"on",tabLayout:"horizontal",vtabsCollapsed:"off",shortcuts:{},uiStyle:"chrome",sleepTabs:"off",siteShields:{},jsGlobal:"on",adblock:"on",images:"off",webrtcMode:"disable",doh:"off",proxy:{enabled:false},startupUrls:"",showFullUrls:"off",ntpQuick:"on",ntpSearch:"on",ntpBg:"default",ntpTiles:"8",tabFavicons:"on",clearHistoryOnExit:"off",historyKeep:"0",maxTabs:"0",askDlLoc:"off",dlDir:"",maxSuggestions:"8",launchMaximized:"off",sendReferrer:"off",cursorFx:"off",cursorFxMode:"color",cursorFxColor:"#1a73e8",cursorFxForce:"medium",cursorFxSize:"medium",blobFx:"off",blobColor:"#1a73e8",blobCount:"3",blobSize:"medium",blobOpacity:"0.6",blobShape:"circle",glassFx:"off",glassColor:"#1a73e8",glassShape:"sphere",glassSize:"medium",glassOpacity:"0.5",particleFx:"off",particleColor:"#1a73e8",particleSize:"medium",particleDensity:"medium",clickSparkFx:"off",clickSparkColor:"#ffffff",clickSparkSize:"medium",clickSparkCount:"8",clickSparkDuration:"400",pixelTrailFx:"off",pixelTrailColor:"#ffffff",pixelTrailGrid:"medium",pixelTrailTrail:"medium",ribbonsFx:"off",ribbonsColor:"#1a73e8",ribbonsThickness:"medium",ribbonsPoints:"50",cursorStyle:"system",cursorStyleColor:"#ffffff",customThemes:[],customLogo:"",customWallpaper:"",bankSecur:"on",bankDelaySec:45,customBankDomains:[],customToolbarOrder:null,aiEnabled:"off",aiProvider:"ollama",aiApiKey:"",aiApiBase:"http://127.0.0.1:11434",aiModel:"llama3",tabSuspender:"off",tabSuspendMins:"30",forceDarkMode:"off",passGenerator:"off",autoFillForms:"off",pageTranslate:"off",pageSummarize:"off",mouseGestures:"off",tabColoring:"off"};
 var splitOn=false;var splitPartner=null;var prevTabId=null;
 var closedTabs=[];
 function isPaymentUrl(u){
@@ -765,7 +796,7 @@ var readerUrls={};
 var radarEvents={};var radarOpen=false;
 var customSites=[];
 var cursorFxDispose=null;
-var SEARCH_ENGINES={google:"https://www.google.com/search?q=%s",bing:"https://www.bing.com/search?q=%s",duckduckgo:"https://duckduckgo.com/?q=%s",yahoo:"https://search.yahoo.com/search?p=%s"};
+var SEARCH_ENGINES={google:"https://www.google.com/search?q=%s",bing:"https://www.bing.com/search?q=%s",duckduckgo:"https://duckduckgo.com/?q=%s",yahoo:"https://search.yahoo.com/search?p=%s",brave:"https://search.brave.com/search?q=%s",ecosia:"https://www.ecosia.org/search?q=%s"};
 // All search engines are free for everyone.
 var PREMIUM_ENGINES={};
 var BANK_DOMAINS=["paytm.com","bankofamerica.com","chase.com","wellsfargo.com","citibank.com","hsbc.com","barclays.co.uk","sbi.co.in","hdfcbank.com","icicibank.com","axisbank.com","kotak.com","bnp paribas.com","santander.com","deutsche-bank.com","credit-suisse.com","ubs.com","standardchartered.com","bbva.com","ing.com","rabobank.com","nordea.com","danskebank.com","swedbank.com","commonwealthbank.com","anz.com","westpac.com","nab.com.au","rbc.com","td.com","scotiabank.com","bmo.com","cibc.com","tangerine.ca","amex.com","capitalone.com","discover.com","usbank.com","pnc.com","tdbank.com","ally.com","chime.com","revolut.com","monzo.com","starlingbank.com","n26.com","transferwise.com","wise.com","paypal.com","venmo.com","cash.app","zelle.com","remitly.com","westernunion.com","moneygram.com","nationwide.co.uk","lloydsbank.co.uk","natwest.com","halifax.co.uk","barclaycard.co.uk","americanexpress.co.uk","capitalone.co.uk","vanquis.co.uk","aquacard.co.uk","vanquisbank.co.uk","credtline.co.uk","sainsburysbank.co.uk","jasminefinance.co.uk","barclaycard.co.uk","americanexpress.co.uk","capitalone.co.uk","vanquis.co.uk","aquacard.co.uk","sainsburysbank.co.uk","jasminefinance.co.uk","barclaycard.co.uk","americanexpress.co.uk","capitalone.co.uk","vanquis.co.uk","aquacard.co.uk","sainsburysbank.co.uk","postoffice.co.uk","citibank.co.uk","lombard.co.uk","securetrustbank.com","aldemore.co.uk","aldmore.co.uk","handelsbanken.co.uk","santander.co.uk","cahoot.co.uk","egg.com","firstdirect.com","barclays.co.uk","natwest.com","halifax.co.uk","lloydsbank.co.uk","nationwide.co.uk","tescobank.com","sainsburysbank.co.uk","marksandspencer.com","virginmoney.co.uk","co-operativebank.co.uk","metrobank.co.uk","starlingbank.com","monzo.com","revolut.com","bunq.com","n26.com","revolut.com","starlingbank.com","monzo.com","transferwise.com","wise.com","paypal.com","venmo.com","cash.app","zelle.com","remitly.com","westernunion.com","moneygram.com","barclays.com","hsbc.com","santander.com","lloydsbank.co.uk","natwest.com","halifax.co.uk","barclaycard.co.uk","americanexpress.co.uk","capitalone.co.uk","vanquis.co.uk","aquacard.co.uk","sainsburysbank.co.uk","tescobank.com","postoffice.co.uk","citibank.co.uk","securetrustbank.com","aldemore.co.uk","handelsbanken.co.uk","cahoot.co.uk","egg.com","firstdirect.com","barclays.co.uk","natwest.com","halifax.co.uk","lloydsbank.co.uk","nationwide.co.uk","tescobank.com","sainsburysbank.co.uk","marksandspencer.com","virginmoney.co.uk","co-operativebank.co.uk","metrobank.co.uk","starlingbank.com","monzo.com","revolut.com","apichase.com","americanexpress.com","capitalone.com","discover.com","usbank.com","pnc.com","tdbank.com","ally.com","chime.com","revolut.com","monzo.com","starlingbank.com","n26.com","transferwise.com","wise.com","paypal.com","venmo.com","cash.app","zelle.com","remitly.com","westernunion.com","moneygram.com","cibc.com","td.com","scotiabank.com","bmo.com","td.com","scotiabank.com","bmo.com","cibc.com","tangerine.ca","amex.com","capitalone.com","discover.com","usbank.com","pnc.com","tdbank.com","ally.com","chime.com","revolut.com","monzo.com","starlingbank.com","n26.com","transferwise.com","wise.com","paypal.com","venmo.com","cash.app","zelle.com","remitly.com","westernunion.com","moneygram.com","hsbc.com","barclays.co.uk","sbi.co.in","hdfcbank.com","icicibank.com","axisbank.com","kotak.com","citi.com","icicibank.com","axisbank.com","kotak.com","hdfcbank.com","sbi.co.in","paytm.com","yesbank.co.in","indusind.com","federalbank.co.in","idfcfirstbank.com","rblbank.com","kotak.com","canarabank.com","punjabandsindbank.co.in","unionbankofindia.co.in","centralbank.co.in","uco bank.co.in","iob.com","jammu-kashmirbank.com","keralabank.co.in","andhra bank.co.in","corporationbank.co.in","denabank.co.in","vijayabank.co.in","syndicatebank.co.in","orientsbank.co.in","pbobank.co.in","ucobank.co.in","indianbank.co.in","unionbank.co.in","canarabank.co.in","pnb.co.in","baroda.co.in","iob.co.in","centralbank.co.in","ucobank.co.in","sbi.co.in","hdfcbank.com","icicibank.com","axisbank.com","kotak.com","yesbank.co.in","indusind.com","federalbank.co.in","idfcfirstbank.com","rblbank.com","kotak.com","canarabank.com","punjabandsindbank.co.in","unionbankofindia.co.in","centralbank.co.in","ucobank.co.in","icicibank.com","axisbank.com","kotak.com","hdfcbank.com","sbi.co.in","paytm.com","yesbank.co.in","indusind.com","federalbank.co.in","idfcfirstbank.com","rblbank.com","kotak.com","canarabank.com","punjabandsindbank.co.in","unionbankofindia.co.in","centralbank.co.in","ucobank.co.in","icicibank.com","axisbank.com","kotak.com","hdfcbank.com","sbi.co.in","paytm.com","yesbank.co.in","indusind.com","federalbank.co.in","idfcfirstbank.com","rblbank.com","kotak.com","canarabank.com","punjabandsindbank.co.in","unionbankofindia.co.in","centralbank.co.in","ucobank.co.in"];
@@ -840,7 +871,7 @@ async function stopPremium(){
 }
 function logout(){
   // Local logout only — keeps the license valid on the server, just removes
-  // activation from this device and disables all Pro features.
+  // activation from this device and disables subscription features.
   LIC.activated=false;
   LIC.key=null;
   LIC.reason="logged_out";
@@ -931,7 +962,7 @@ function processDemoCancellation(){
 async function activatePremium(key){
   if(!api||!api.licActivate)return;
   try{
-    if(api.syncStatus){var __st=await api.syncStatus();if(!__st||!__st.loggedIn){toast("Log in to your account first.");var __it=document.querySelector('.settings-nav .sn-item[data-s="sync"]');if(__it)__it.click();return;}}
+    if(api.syncStatus){var __st=await api.syncStatus();if(!__st||!__st.loggedIn){toast("Sign in to activate this plan.");if(api&&api.openExternal)api.openExternal("https://account.kastrava.in");return;}}
   }catch(e){}
   toast("Activating…");
   var res=await api.licActivate(key);
@@ -1025,10 +1056,10 @@ function showRenewModal(s){
 function saveSetting(k,v){settings[k]=v;if(api&&api.setSetting)api.setSetting(k,v);}
 /* ===== Minimal i18n (en default, ru) ===== */
 var STR={
-en:{settings:"Settings",newTab:"New tab",searchPh:"Search with KastravaSearch",cmdPh:"Type a command...",findPh:"Find in page...",tabsPh:"Search tabs",bookmarks:"Bookmarks",history:"History",downloads:"Downloads",allDownloads:"All Downloads",trackingRadar:"Tracking Radar",localhost:"Localhost",localhostSub:"On-device webapps — localhost:3000-9000",dlSub:"Kept private for this session — wiped when you quit. Save files you want to keep.",ok:"OK",cancel:"Cancel",close:"Close",save:"Save",delete:"Delete",add:"Add",yes:"Yes",no:"No",copy:"Copy",open:"Open",reset:"Reset",restore:"Restore",addShortcut:"Add Shortcut",namePh:"Name",urlPh:"https://example.com",delHistH:"Delete All History?",delHistD:"This will delete all your browsing history. This cannot be reverted!",navPremium:"Account & plans",navAI:"AI & tools",navAccount:"Account",navGeneral:"General",navAppearance:"Appearance",navSearch:"Search Engine",navPrivacy:"Privacy & Security",navShortcuts:"Shortcuts",navA11y:"Accessibility",navSystem:"System",navReset:"Reset Settings",navAbout:"About",snSearchPh:"Search settings",hGeneral:"General",hAppearance:"Appearance",hSearch:"Search Engine",hPrivacy:"Privacy & Security",hShortcuts:"Keyboard Shortcuts",hA11y:"Accessibility",hSystem:"System",hReset:"Reset Settings",hAbout:"About",language:"Language",languageD:"Interface language. Applies immediately.",lStartup:"Startup",lStartupPages:"Startup Pages",lFontSize:"Font Size",lDefaultZoom:"Default Zoom",lConfirmClose:"Confirm Close",lTabLimit:"Tab Limit",lFullUrls:"Always Show Full URLs",lClearExit:"Clear History on Exit",lKeepHist:"Keep History",lDark:"Dark Themes",lLight:"Light Themes",lAccent:"Accent Color",lRadius:"Corner Radius",lDial:"Speed Dial Size",lTiles:"Shortcut Tiles",lNtpBg:"New Tab Background",lNtpSearch:"New Tab Search",lNtpShort:"New Tab Shortcuts",lTabFav:"Tab Favicons",lUiStyle:"Interface Style",lTabLayout:"Tab Layout",lCollapse:"Collapse Vertical Sidebar",lHomeBtn:"Show Home Button",lCopyBtn:"Show Copy Link Button",lClock:"Show Clock on New Tab",lLogo:"Show Logo on New Tab",lDefEngine:"Default Search Engine",lJs:"JavaScript",lImages:"Images",lCookies:"Cookies",lRef:"Referrer Policy",lWebrtc:"WebRTC",lDoh:"Secure DNS",lProxy:"Proxy",lLoc:"Location Access",lPerms:"Permissions",lTrack:"Tracking Protection",lDnt:"Do Not Track",lClear:"Clear Data",lBm:"Bookmarks",lRadar:"Tracking Radar",lHist:"Browsing History",lHw:"Hardware Acceleration",lMax:"Launch Maximized",lAskDl:"Ask Where to Save",lDlDir:"Download Folder",lSleep:"Sleep Inactive Tabs",lClearHist:"Clear History",lClearAll:"Clear All Data",lResetAll:"Reset All Settings",lResetEv:"Reset Everything",lReplay:"Replay Welcome Setup",lUpdates:"Updates",oobWelcome:"Welcome",oobPremium:"Account & plans",oobDone:"Done",navExtensions:"Extensions",cws_add:"Add to Kastrava",cws_installed:"Installed — manage in Settings › Extensions",cws_installing:"Installing…",cws_done:"% installed ✓",cws_fail:"Install failed",ext_sub:"Install extensions from the Chrome Web Store — open any extension page and click + in the address bar, or paste a link below.",ext_installed_h:"Installed",ext_empty:"No extensions yet. Open a Chrome Web Store page or use the buttons below.",ext_addurl_h:"Install from link",ext_install:"Install",ext_import:"Import .crx / .zip file",ext_vpn_h:"VPN extensions",ext_vpn_sub:"50+ VPN providers — one click installs straight from the Chrome Web Store.",ext_on:"On",ext_off:"Disabled",ext_offbtn:"Enable",ext_remove:"Remove",ext_removed:"Extension removed",ext_installed_sh:"Installed"},
-ru:{settings:"Настройки",newTab:"Новая вкладка",searchPh:"Поиск с KastravaSearch",cmdPh:"Введите команду...",findPh:"Найти на странице...",tabsPh:"Поиск по вкладкам",bookmarks:"Закладки",history:"История",downloads:"Загрузки",allDownloads:"Все загрузки",trackingRadar:"Радар трекинга",localhost:"Локальные приложения",localhostSub:"Приложения на устройстве — localhost:3000-9000",dlSub:"Хранится приватно только эту сессию — удаляется при выходе. Сохраните нужные файлы.",ok:"ОК",cancel:"Отмена",close:"Закрыть",save:"Сохранить",delete:"Удалить",add:"Добавить",yes:"Да",no:"Нет",copy:"Копировать",open:"Открыть",reset:"Сбросить",restore:"Восстановить",addShortcut:"Добавить ярлык",namePh:"Название",urlPh:"https://example.com",delHistH:"Удалить всю историю?",delHistD:"Вся история просмотров будет удалена. Это действие необратимо!",navPremium:"Аккаунт и планы",navAI:"ИИ и инструменты",navAccount:"Аккаунт",navGeneral:"Основные",navAppearance:"Оформление",navSearch:"Поиск",navPrivacy:"Приватность и защита",navShortcuts:"Горячие клавиши",navA11y:"Специальные возможности",navSystem:"Система",navReset:"Сброс настроек",navAbout:"О программе",snSearchPh:"Поиск по настройкам",hGeneral:"Основные",hAppearance:"Оформление",hSearch:"Поисковая система",hPrivacy:"Приватность и защита",hShortcuts:"Горячие клавиши",hA11y:"Специальные возможности",hSystem:"Система",hReset:"Сброс настроек",hAbout:"О программе",language:"Язык",languageD:"Язык интерфейса. Применяется сразу.",lStartup:"Запуск",lStartupPages:"Стартовые страницы",lFontSize:"Размер шрифта",lDefaultZoom:"Масштаб по умолчанию",lConfirmClose:"Подтверждение закрытия",lTabLimit:"Лимит вкладок",lFullUrls:"Всегда показывать полные URL",lClearExit:"Очищать историю при выходе",lKeepHist:"Хранить историю",lDark:"Тёмные темы",lLight:"Светлые темы",lAccent:"Акцентный цвет",lRadius:"Скругление углов",lDial:"Размер экспресс-панели",lTiles:"Плитки ярлыков",lNtpBg:"Фон новой вкладки",lNtpSearch:"Поиск на новой вкладке",lNtpShort:"Ярлыки на новой вкладке",lTabFav:"Значки сайтов во вкладках",lUiStyle:"Стиль интерфейса",lTabLayout:"Расположение вкладок",lCollapse:"Сворачивать боковую панель",lHomeBtn:"Кнопка «Домой»",lCopyBtn:"Кнопка копирования ссылки",lClock:"Часы на новой вкладке",lLogo:"Логотип на новой вкладке",lDefEngine:"Поиск по умолчанию",lJs:"JavaScript",lImages:"Изображения",lCookies:"Файлы cookie",lRef:"Политика реферера",lDoh:"Защищённый DNS",lWebrtc:"WebRTC",lProxy:"Прокси",lLoc:"Доступ к геопозиции",lPerms:"Разрешения",lTrack:"Защита от трекинга",lDnt:"Не отслеживать (DNT)",lClear:"Очистить данные",lBm:"Закладки",lRadar:"Радар трекинга",lHist:"История просмотров",lHw:"Аппаратное ускорение",lMax:"Запускать развёрнутым",lAskDl:"Спрашивать место сохранения",lDlDir:"Папка загрузок",lSleep:"Спящие неактивные вкладки",lClearHist:"Очистить историю",lClearAll:"Удалить все данные",lResetAll:"Сбросить все настройки",lResetEv:"Сбросить всё",lReplay:"Показать приветствие снова",lUpdates:"Обновления",oobWelcome:"Добро пожаловать",oobPremium:"Account & plans",oobDone:"Готово",navExtensions:"Расширения",cws_add:"Добавить в Kastrava",cws_installed:"Установлено — управление: Настройки › Расширения",cws_installing:"Установка…",cws_done:"% установлено ✓",cws_fail:"Не удалось установить",ext_sub:"Устанавливайте расширения из Chrome Web Store — откройте страницу расширения и нажмите + в адресной строке либо вставьте ссылку ниже.",ext_installed_h:"Установленные",ext_empty:"Пока нет расширений. Откройте страницу Chrome Web Store или воспользуйтесь кнопками ниже.",ext_addurl_h:"Установить по ссылке",ext_install:"Установить",ext_import:"Импорт .crx / .zip",ext_vpn_h:"VPN-расширения",ext_vpn_sub:"50+ VPN-провайдеров — установка в один клик прямо из Chrome Web Store.",ext_on:"Вкл",ext_off:"Выкл",ext_offbtn:"Включить",ext_remove:"Удалить",ext_removed:"Расширение удалено",ext_installed_sh:"Установлено"}
+en:{settings:"Settings",newTab:"New tab",searchPh:"Search the web",cmdPh:"Type a command...",findPh:"Find in page...",tabsPh:"Search tabs",bookmarks:"Bookmarks",history:"History",downloads:"Downloads",allDownloads:"All Downloads",trackingRadar:"Tracking Radar",localhost:"Localhost",localhostSub:"On-device webapps — localhost:3000-9000",dlSub:"Kept private for this session — wiped when you quit. Save files you want to keep.",ok:"OK",cancel:"Cancel",close:"Close",save:"Save",delete:"Delete",add:"Add",yes:"Yes",no:"No",copy:"Copy",open:"Open",reset:"Reset",restore:"Restore",addShortcut:"Add Shortcut",namePh:"Name",urlPh:"https://example.com",delHistH:"Delete All History?",delHistD:"This will delete all your browsing history. This cannot be reverted!",navPremium:"Plans & billing",navAI:"AI & tools",navAccount:"Account",navGeneral:"General",navAppearance:"Appearance",navSearch:"Search",navPrivacy:"Privacy & Security",navShortcuts:"Shortcuts",navA11y:"Accessibility",navSystem:"System",navReset:"Reset Settings",navAbout:"About",snSearchPh:"Search settings",hGeneral:"General",hAppearance:"Appearance",hSearch:"Search",searchDefault:"Default search engine",searchWebDesc:"Choose the provider used when you enter words in the address bar.",searchCustom:"Custom search URL",searchCustomHint:"Use %s where your search terms should go.",searchApplies:"Your choice applies to address-bar and new-tab searches.",searchCustomOption:"Custom URL",hPrivacy:"Privacy & Security",hShortcuts:"Keyboard Shortcuts",hA11y:"Accessibility",hSystem:"System",hReset:"Reset Settings",hAbout:"About",language:"Language",languageD:"Interface language. Applies immediately.",lStartup:"Startup",lStartupPages:"Startup Pages",lFontSize:"Font Size",lDefaultZoom:"Default Zoom",lConfirmClose:"Confirm Close",lTabLimit:"Tab Limit",lFullUrls:"Always Show Full URLs",lClearExit:"Clear History on Exit",lKeepHist:"Keep History",lDark:"Dark Themes",lLight:"Light Themes",lAccent:"Accent Color",lRadius:"Corner Radius",lDial:"Speed Dial Size",lTiles:"Shortcut Tiles",lNtpBg:"New Tab Background",lNtpSearch:"New Tab Search",lNtpShort:"New Tab Shortcuts",lTabFav:"Tab Favicons",lUiStyle:"Interface Style",lTabLayout:"Tab Layout",lCollapse:"Collapse Vertical Sidebar",lHomeBtn:"Show Home Button",lCopyBtn:"Show Copy Link Button",lClock:"Show Clock on New Tab",lLogo:"Show Logo on New Tab",lDefEngine:"Default Search Engine",lJs:"JavaScript",lImages:"Images",lCookies:"Cookies",lRef:"Referrer Policy",lWebrtc:"WebRTC",lDoh:"Secure DNS",lProxy:"Proxy",lLoc:"Location Access",lPerms:"Permissions",lTrack:"Tracking Protection",lDnt:"Do Not Track",lClear:"Clear Data",lBm:"Bookmarks",lRadar:"Tracking Radar",lHist:"Browsing History",lHw:"Hardware Acceleration",lMax:"Launch Maximized",lAskDl:"Ask Where to Save",lDlDir:"Download Folder",lSleep:"Sleep Inactive Tabs",lClearHist:"Clear History",lClearAll:"Clear All Data",lResetAll:"Reset All Settings",lResetEv:"Reset Everything",lReplay:"Replay Welcome Setup",lUpdates:"Updates",oobWelcome:"Welcome",oobDone:"Done",navExtensions:"Extensions",cws_add:"Add to Kastrava",cws_installed:"Installed — manage in Settings › Extensions",cws_installing:"Installing…",cws_done:"% installed ✓",cws_fail:"Install failed",ext_sub:"Install extensions from the Chrome Web Store — open any extension page and click + in the address bar, or paste a link below.",ext_installed_h:"Installed",ext_empty:"No extensions yet. Open a Chrome Web Store page or use the buttons below.",ext_addurl_h:"Install from link",ext_install:"Install",ext_import:"Import .crx / .zip file",ext_vpn_h:"VPN extensions",ext_vpn_sub:"50+ VPN providers — one click installs straight from the Chrome Web Store.",ext_on:"On",ext_off:"Disabled",ext_offbtn:"Enable",ext_remove:"Remove",ext_removed:"Extension removed",ext_installed_sh:"Installed"},
+ru:{settings:"Настройки",newTab:"Новая вкладка",searchPh:"Поиск в интернете",cmdPh:"Введите команду...",findPh:"Найти на странице...",tabsPh:"Поиск по вкладкам",bookmarks:"Закладки",history:"История",downloads:"Загрузки",allDownloads:"Все загрузки",trackingRadar:"Радар трекинга",localhost:"Локальные приложения",localhostSub:"Приложения на устройстве — localhost:3000-9000",dlSub:"Хранится приватно только эту сессию — удаляется при выходе. Сохраните нужные файлы.",ok:"ОК",cancel:"Отмена",close:"Закрыть",save:"Сохранить",delete:"Удалить",add:"Добавить",yes:"Да",no:"Нет",copy:"Копировать",open:"Открыть",reset:"Сбросить",restore:"Восстановить",addShortcut:"Добавить ярлык",namePh:"Название",urlPh:"https://example.com",delHistH:"Удалить всю историю?",delHistD:"Вся история просмотров будет удалена. Это действие необратимо!",navPremium:"Тарифы и оплата",navAI:"ИИ и инструменты",navAccount:"Аккаунт",navGeneral:"Основные",navAppearance:"Оформление",navSearch:"Поиск",navPrivacy:"Приватность и защита",navShortcuts:"Горячие клавиши",navA11y:"Специальные возможности",navSystem:"Система",navReset:"Сброс настроек",navAbout:"О программе",snSearchPh:"Поиск по настройкам",hGeneral:"Основные",hAppearance:"Оформление",hSearch:"Поиск",searchDefault:"Поисковая система по умолчанию",searchWebDesc:"Выберите службу для поиска слов, введённых в адресной строке.",searchCustom:"Собственный URL поиска",searchCustomHint:"Укажите %s вместо поисковых слов.",searchApplies:"Выбор действует для поиска в адресной строке и новых вкладках.",searchCustomOption:"Собственный URL",hPrivacy:"Приватность и защита",hShortcuts:"Горячие клавиши",hA11y:"Специальные возможности",hSystem:"Система",hReset:"Сброс настроек",hAbout:"О программе",language:"Язык",languageD:"Язык интерфейса. Применяется сразу.",lStartup:"Запуск",lStartupPages:"Стартовые страницы",lFontSize:"Размер шрифта",lDefaultZoom:"Масштаб по умолчанию",lConfirmClose:"Подтверждение закрытия",lTabLimit:"Лимит вкладок",lFullUrls:"Всегда показывать полные URL",lClearExit:"Очищать историю при выходе",lKeepHist:"Хранить историю",lDark:"Тёмные темы",lLight:"Светлые темы",lAccent:"Акцентный цвет",lRadius:"Скругление углов",lDial:"Размер экспресс-панели",lTiles:"Плитки ярлыков",lNtpBg:"Фон новой вкладки",lNtpSearch:"Поиск на новой вкладке",lNtpShort:"Ярлыки на новой вкладке",lTabFav:"Значки сайтов во вкладках",lUiStyle:"Стиль интерфейса",lTabLayout:"Расположение вкладок",lCollapse:"Сворачивать боковую панель",lHomeBtn:"Кнопка «Домой»",lCopyBtn:"Кнопка копирования ссылки",lClock:"Часы на новой вкладке",lLogo:"Логотип на новой вкладке",lDefEngine:"Поиск по умолчанию",lJs:"JavaScript",lImages:"Изображения",lCookies:"Файлы cookie",lRef:"Политика реферера",lDoh:"Защищённый DNS",lWebrtc:"WebRTC",lProxy:"Прокси",lLoc:"Доступ к геопозиции",lPerms:"Разрешения",lTrack:"Защита от трекинга",lDnt:"Не отслеживать (DNT)",lClear:"Очистить данные",lBm:"Закладки",lRadar:"Радар трекинга",lHist:"История просмотров",lHw:"Аппаратное ускорение",lMax:"Запускать развёрнутым",lAskDl:"Спрашивать место сохранения",lDlDir:"Папка загрузок",lSleep:"Спящие неактивные вкладки",lClearHist:"Очистить историю",lClearAll:"Удалить все данные",lResetAll:"Сбросить все настройки",lResetEv:"Сбросить всё",lReplay:"Показать приветствие снова",lUpdates:"Обновления",oobWelcome:"Добро пожаловать",oobDone:"Готово",navExtensions:"Расширения",cws_add:"Добавить в Kastrava",cws_installed:"Установлено — управление: Настройки › Расширения",cws_installing:"Установка…",cws_done:"% установлено ✓",cws_fail:"Не удалось установить",ext_sub:"Устанавливайте расширения из Chrome Web Store — откройте страницу расширения и нажмите + в адресной строке либо вставьте ссылку ниже.",ext_installed_h:"Установленные",ext_empty:"Пока нет расширений. Откройте страницу Chrome Web Store или воспользуйтесь кнопками ниже.",ext_addurl_h:"Установить по ссылке",ext_install:"Установить",ext_import:"Импорт .crx / .zip",ext_vpn_h:"VPN-расширения",ext_vpn_sub:"50+ VPN-провайдеров — установка в один клик прямо из Chrome Web Store.",ext_on:"Вкл",ext_off:"Выкл",ext_offbtn:"Включить",ext_remove:"Удалить",ext_removed:"Расширение удалено",ext_installed_sh:"Установлено"}
 };
-var OOBE_KEYS=["oobWelcome","oobPremium","oobDone"];
+
 function t(k){var L=(settings&&settings.lang)||"en";if(STR[L]&&STR[L][k]!=null)return STR[L][k];if(STR.en[k]!=null)return STR.en[k];return k;}
 /* 20 shipped languages. en/ru live inline in STR; the other 18 load from
    locales/<code>.json (copied from static/locales by webpack, served over
@@ -1390,7 +1421,7 @@ function resolveUrl(url){
   if(url.match(/^192\.168\.\d+\.\d+(:\d+)?(\/.*)?$/))return "http://"+url;
   if(url.match(/^10\.\d+\.\d+\.\d+(:\d+)?(\/.*)?$/))return "http://"+url;
   if(url.match(/^[a-zA-Z0-9][a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/.*)?$/))return "https://"+url;
-  var e=SEARCH_ENGINES[settings.searchEngine]||SEARCH_ENGINES.kastravasearch;
+  var e=SEARCH_ENGINES[settings.searchEngine]||SEARCH_ENGINES.duckduckgo;
   if(settings.searchEngine==="custom"&&settings.customEngine){
     e=settings.customEngine;
   }
@@ -1398,7 +1429,7 @@ function resolveUrl(url){
 }
 function errInfo(code){
   if(code===-106)return ["ERR_INTERNET_DISCONNECTED","No internet","There is no internet connection. Check your cables, modem and router, or reconnect to Wi-Fi."];
-  if(code===-105)return ["ERR_NAME_NOT_RESOLVED","This site can\u2019t be reached","The server IP address could not be found. Check the address for typos, or search with KastravaSearch."];
+  if(code===-105)return ["ERR_NAME_NOT_RESOLVED","This site can\u2019t be reached","The server IP address could not be found. Check the address for typos, or search the web."];
   if(code===-102)return ["ERR_CONNECTION_REFUSED","This site can\u2019t be reached","The site refused the connection. It may be down or blocking you."];
   if(code===-101)return ["ERR_CONNECTION_RESET","This site can\u2019t be reached","The connection was reset while loading. Try again."];
   if(code===-118)return ["ERR_CONNECTION_TIMED_OUT","This site can\u2019t be reached","The site took too long to respond. It may be overloaded."];
@@ -1620,10 +1651,10 @@ function renderTabs(){
 }
 function showPage(id){
   var tab=tabMap[id];if(!tab)return;
-  var ntp=$("ntp");var ag=$("ag-page");var lp=$("localhost-page");
-  var blank=isBlank(tab.url);var agPage=tab.url==="about:kastget";var localPage=tab.url==="about:localhost";
+  var ntp=$("ntp");var ag=$("ag-page");
+  var blank=isBlank(tab.url);var agPage=tab.url==="about:kastget";
   if(splitOn&&splitPartner&&tabMap[splitPartner]&&splitPartner!==id){
-    if(ntp)ntp.classList.remove("visible");if(ag)ag.classList.remove("visible");if(lp)lp.classList.remove("visible");
+    if(ntp)ntp.classList.remove("visible");if(ag)ag.classList.remove("visible");
     tabs.forEach(function(t){
       if(t.id===id)t.c.style.cssText="position:absolute;top:0;bottom:0;left:0;width:50%;display:block";
       else if(t.id===splitPartner)t.c.style.cssText="position:absolute;top:0;bottom:0;left:50%;width:50%;display:block";
@@ -1633,9 +1664,8 @@ function showPage(id){
   }
   if(ntp)ntp.classList.toggle("visible",blank);
   if(ag)ag.classList.toggle("visible",agPage);
-  if(lp)lp.classList.toggle("visible",localPage);
   tabs.forEach(function(t){t.c.style.cssText="position:absolute;inset:0;display:none";});
-  if(!blank&&!agPage&&!localPage)tab.c.style.cssText="position:absolute;inset:0;display:block";
+  if(!blank&&!agPage)tab.c.style.cssText="position:absolute;inset:0;display:block";
 }
 function updNav(){
   var b=$("btn-back"),f=$("btn-fwd"),inp=$("url-input");
@@ -1743,9 +1773,9 @@ function loadTopSites(){
   };
 }
 /* First-run setup wizard */
-var setupStep=0,setupEngine="kastravasearch",setupThemeKey="dark-0",setupTracking="strict",setupStartup="last",setupNtpClock="on",setupNtpLogo="on",setupNavAt=0,setupRenderId=0,setupDeviceName="";
-var SETUP_ENGINES=[{id:"kastravasearch",n:"KastravaSearch",d:"Kastrava's own search"},{id:"duckduckgo",n:"DuckDuckGo",d:"Private search"},{id:"brave",n:"Brave Search",d:"Independent index"},{id:"google",n:"Google",d:"Most results"},{id:"ecosia",n:"Ecosia",d:"Plants trees"}];
-function setupDots(){var d='<div class="setup-steps">';for(var i=0;i<11;i++)d+='<div class="setup-dot'+(setupStep>=i?' on':'')+'"></div>';return d+'</div>';}
+var setupStep=0,setupEngine="duckduckgo",setupThemeKey="dark-0",setupTracking="strict",setupStartup="last",setupNtpClock="on",setupNtpLogo="on",setupNavAt=0,setupRenderId=0;
+var SETUP_ENGINES=[{id:"duckduckgo",n:"DuckDuckGo",d:"Private search"},{id:"brave",n:"Brave Search",d:"Independent index"},{id:"google",n:"Google",d:"Most results"},{id:"bing",n:"Microsoft Bing",d:"Broad web results"},{id:"ecosia",n:"Ecosia",d:"Search with a purpose"}];
+function setupDots(){var d='<div class="setup-steps">';for(var i=0;i<9;i++)d+='<div class="setup-dot'+(setupStep>=i?' on':'')+'"></div>';return d+'</div>';}
 function setupGo(n){var t=Date.now();if(t-setupNavAt<350)return;setupNavAt=t;setupStep=n;renderSetup();}
 function setupBindNav(next){
   var n=$("setup-next");if(n)n.addEventListener("click",function(){setupGo(next);});
@@ -1763,18 +1793,17 @@ function renderSetup(){
   var c=$("setup-card");if(!c)return;
   var dots=setupDots();
   function foot(next){return '<button class="setup-skip" id="setup-back">Back</button><button class="setup-btn" id="setup-next">Continue</button>';}
-  var ART_SEARCH='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round"><circle cx="88" cy="66" r="40"/><line x1="117" y1="95" x2="152" y2="130" stroke-width="10"/><circle cx="150" cy="34" r="4" fill="#4fc3f7" stroke="none"/><circle cx="34" cy="120" r="3" fill="#fff" stroke="none" fill-opacity=".5"/><path d="M150 108l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#4fc3f7" stroke="none" fill-opacity=".7"/></svg>';
-  var ART_THEME='<svg class="art-float" viewBox="0 0 200 160" fill="none"><rect x="30" y="30" width="140" height="90" rx="10" stroke="#4fc3f7" stroke-width="6"/><line x1="30" y1="52" x2="170" y2="52" stroke="#4fc3f7" stroke-width="3" stroke-opacity=".5"/><circle cx="44" cy="41" r="4" fill="#f28b82" stroke="none"/><circle cx="58" cy="41" r="4" fill="#facc15" stroke="none"/><circle cx="72" cy="41" r="4" fill="#4caf50" stroke="none"/><circle cx="70" cy="88" r="16" fill="#4fc3f7" fill-opacity=".25" stroke="#4fc3f7" stroke-width="4"/><circle cx="105" cy="88" r="16" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="4" stroke-opacity=".6"/><circle cx="140" cy="88" r="16" fill="#8ab4f8" fill-opacity=".2" stroke="#8ab4f8" stroke-width="4"/></svg>';
-  var ART_TRACK='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18l52 20v34c0 32-22 54-52 66-30-12-52-34-52-66V38z"/><path d="M78 78h44"/><circle cx="100" cy="78" r="10"/><line x1="60" y1="118" x2="140" y2="38" stroke="#fff" stroke-opacity=".7"/></svg>';
-  var ART_START='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 20c18 14 24 36 20 58l-20 12-20-12c-4-22 2-44 20-58z"/><circle cx="100" cy="55" r="9"/><path d="M80 78l-14 22 16-4M120 78l14 22-16-4"/><path d="M92 100c0 10 3 16 8 22 5-6 8-12 8-22" stroke="#fff" stroke-opacity=".6"/></svg>';
-  var ART_NTP='<svg class="art-float" viewBox="0 0 200 160" fill="none"><rect x="30" y="30" width="140" height="100" rx="12" stroke="#4fc3f7" stroke-width="6"/><circle cx="100" cy="66" r="12" stroke="#fff" stroke-width="4" stroke-opacity=".8"/><rect x="55" y="92" width="90" height="12" rx="6" fill="#4fc3f7" fill-opacity=".5" stroke="none"/><rect x="70" y="110" width="60" height="8" rx="4" fill="#fff" fill-opacity=".25" stroke="none"/></svg>';
-  var ART_IMPORT='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#4fc3f7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60a8 8 0 018-8h30l12 14h50a8 8 0 018 8v40a8 8 0 01-8 8H48a8 8 0 01-8-8z"/><line x1="100" y1="86" x2="100" y2="116"/><polyline points="88,106 100,118 112,106"/></svg>';
-  var ART_SUMMARY='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#4fc3f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="52"/><polyline points="78,82 94,98 124,64"/></svg>';
-  var ART_PREMIUM='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#ffb300" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M55 44l26 26 19-24 19 24 26-26-12 62H67z" fill="#ffb300" fill-opacity=".15"/><circle cx="100" cy="54" r="5.5" fill="#ffb300" stroke="none"/><line x1="55" y1="120" x2="145" y2="120" stroke-width="7" stroke-opacity=".7"/></svg>';
+  var ART_SEARCH='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#c2a36d" stroke-width="6" stroke-linecap="round"><circle cx="88" cy="66" r="40"/><line x1="117" y1="95" x2="152" y2="130" stroke-width="10"/><circle cx="150" cy="34" r="4" fill="#c2a36d" stroke="none"/><circle cx="34" cy="120" r="3" fill="#fff" stroke="none" fill-opacity=".5"/><path d="M150 108l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#c2a36d" stroke="none" fill-opacity=".7"/></svg>';
+  var ART_THEME='<svg class="art-float" viewBox="0 0 200 160" fill="none"><rect x="30" y="30" width="140" height="90" rx="10" stroke="#c2a36d" stroke-width="6"/><line x1="30" y1="52" x2="170" y2="52" stroke="#c2a36d" stroke-width="3" stroke-opacity=".5"/><circle cx="44" cy="41" r="4" fill="#f28b82" stroke="none"/><circle cx="58" cy="41" r="4" fill="#facc15" stroke="none"/><circle cx="72" cy="41" r="4" fill="#4caf50" stroke="none"/><circle cx="70" cy="88" r="16" fill="#c2a36d" fill-opacity=".25" stroke="#c2a36d" stroke-width="4"/><circle cx="105" cy="88" r="16" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="4" stroke-opacity=".6"/><circle cx="140" cy="88" r="16" fill="#d8c194" fill-opacity=".2" stroke="#d8c194" stroke-width="4"/></svg>';
+  var ART_TRACK='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#c2a36d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 18l52 20v34c0 32-22 54-52 66-30-12-52-34-52-66V38z"/><path d="M78 78h44"/><circle cx="100" cy="78" r="10"/><line x1="60" y1="118" x2="140" y2="38" stroke="#fff" stroke-opacity=".7"/></svg>';
+  var ART_START='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#c2a36d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 20c18 14 24 36 20 58l-20 12-20-12c-4-22 2-44 20-58z"/><circle cx="100" cy="55" r="9"/><path d="M80 78l-14 22 16-4M120 78l14 22-16-4"/><path d="M92 100c0 10 3 16 8 22 5-6 8-12 8-22" stroke="#fff" stroke-opacity=".6"/></svg>';
+  var ART_NTP='<svg class="art-float" viewBox="0 0 200 160" fill="none"><rect x="30" y="30" width="140" height="100" rx="12" stroke="#c2a36d" stroke-width="6"/><circle cx="100" cy="66" r="12" stroke="#fff" stroke-width="4" stroke-opacity=".8"/><rect x="55" y="92" width="90" height="12" rx="6" fill="#c2a36d" fill-opacity=".5" stroke="none"/><rect x="70" y="110" width="60" height="8" rx="4" fill="#fff" fill-opacity=".25" stroke="none"/></svg>';
+  var ART_IMPORT='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#c2a36d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 60a8 8 0 018-8h30l12 14h50a8 8 0 018 8v40a8 8 0 01-8 8H48a8 8 0 01-8-8z"/><line x1="100" y1="86" x2="100" y2="116"/><polyline points="88,106 100,118 112,106"/></svg>';
+  var ART_SUMMARY='<svg class="art-float" viewBox="0 0 200 160" fill="none" stroke="#c2a36d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="80" r="52"/><polyline points="78,82 94,98 124,64"/></svg>';
   function grid(art,body,nav){return '<div class="setup-grid"><div class="setup-art">'+art+'</div><div class="setup-body">'+body+'</div></div><div class="setup-foot">'+nav+'</div>';}
   var CONTINUE='<button class="setup-skip" id="setup-back">Back</button><button class="setup-btn" id="setup-next">Continue</button>';
   if(setupStep===0){
-    c.innerHTML=dots+'<div class="setup-grid"><div class="setup-art">'+setupHero()+'</div><div class="setup-body"><div class="setup-name" style="font-size:34px;letter-spacing:.5px">Kastrava</div><div class="setup-stable" style="margin-bottom:14px"><span style="color:var(--c-accent)">Stable</span></div><div class="setup-sub" style="margin-bottom:0">The most private browser.<br>Zero telemetry. Your data never leaves this machine.</div></div></div><div class="setup-foot"><button class="setup-skip" id="setup-skip">Skip setup</button><button class="setup-btn" id="setup-next">Get Started</button></div>';
+    c.innerHTML=dots+'<div class="setup-grid"><div class="setup-art">'+setupHero()+'</div><div class="setup-body"><div class="setup-name" style="font-size:34px;letter-spacing:.5px">Kastrava</div><div class="setup-stable" style="margin-bottom:14px"><span style="color:#c2a36d;letter-spacing:2px;font-size:10px">PRIVATE BY DESIGN</span></div><div class="setup-sub" style="margin-bottom:0">A quieter, more private way to explore.<br>Your browsing stays yours.</div></div></div><div class="setup-foot"><button class="setup-skip" id="setup-skip">Skip setup</button><button class="setup-btn" id="setup-next">Get Started</button></div>';
     $("setup-next").addEventListener("click",function(){setupGo(1);});
     $("setup-skip").addEventListener("click",function(){setupThemeKey=settings.theme||"light-0";finishSetup();});
   }else if(setupStep===1){
@@ -1807,90 +1836,16 @@ function renderSetup(){
     $("setup-import").addEventListener("click",function(){try{importBookmarks(false);}catch(e){}});
     setupBindNav(7);
   }else if(setupStep===7){
-    var engName="KastravaSearch";SETUP_ENGINES.forEach(function(e){if(e.id===setupEngine)engName=e.n;});
+    var engName="DuckDuckGo";SETUP_ENGINES.forEach(function(e){if(e.id===setupEngine)engName=e.n;});
     c.innerHTML=dots+grid(ART_SUMMARY,'<div class="setup-name" style="font-size:23px">You are protected</div><div class="setup-sub">Review your setup.</div><div class="setup-priv"><div><span class="ok">✓</span>Search <b>'+engName+'</b></div><div><span class="ok">✓</span>Theme <b>'+esc(setupThemeKey)+'</b>, tracking <b>'+setupTracking+'</b></div><div><span class="ok">✓</span>Startup <b>'+(setupStartup==="last"?"restore":"new tab")+'</b></div><div><span class="ok">✓</span>Cookies <b>blocked</b>, referrer <b>off</b>, DNT <b>on</b></div></div>',CONTINUE);
     setupBindNav(8);
-  }else if(setupStep===8){
-    var __nick=(typeof settings!=="undefined"&&settings.deviceName)||"";
-    c.innerHTML=dots+grid(ART_NTP,'<div class="setup-name" style="font-size:23px">Name This Device</div><div class="setup-sub">Give this PC a nickname so you can recognise it on your account dashboard — handy when you have several machines on one key.</div><input id="setup-nick" type="text" maxlength="60" placeholder="e.g. Office PC, Home Laptop" value="'+esc(__nick)+'" style="width:100%;margin:6px 0 4px;padding:12px 14px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:14px">',CONTINUE);
-    var __ni=$("setup-nick");if(__ni)__ni.addEventListener("input",function(){setupDeviceName=__ni.value;});
-    setupBindNav(9);
-  }else if(setupStep===9){
-    c.innerHTML=dots+grid(ART_NTP,'<div class="setup-name" style="font-size:23px">Account sync</div><div class="setup-sub">Sign in to sync bookmarks and settings across your devices. This is optional; browsing features remain available without an account.</div><div class="setup-sub" id="setup-sync-note"></div><input id="setup-ac-email" type="email" autocomplete="email" placeholder="you@example.com" style="width:100%;margin:2px 0 8px;padding:10px 14px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px"><input id="setup-ac-pass" type="password" autocomplete="current-password" placeholder="Password (8+ characters)" style="width:100%;margin:0 0 8px;padding:10px 14px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px"><input id="setup-ac-code" inputmode="numeric" maxlength="6" placeholder="Email code" autocomplete="one-time-code" style="display:none;width:100%;margin:0 0 8px;padding:10px 14px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px"><input id="setup-ac-totp" inputmode="numeric" maxlength="6" placeholder="2FA code (if enabled)" autocomplete="one-time-code" style="display:none;width:100%;margin:0 0 12px;padding:10px 14px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px"><div><button class="setup-btn" id="setup-ac-login" style="margin-right:8px">Log in</button><button class="setup-btn" id="setup-ac-signup">Sign up</button></div>',CONTINUE);
-    (function(){
-      function note(t){var n=$("setup-sync-note");if(n)n.textContent=t||"";}
-      function loginDone(email,pass,pwEl){if(pwEl)pwEl.value="";note("Signed in as "+email+".");try{if(api.syncNow)api.syncNow({apiBase:syncApiBase()}).catch(function(){});}catch(e){}}
-      var oobePending=null;
-      function finishLogin(email,pass,pwEl){
-        if(!api||!api.syncLogin){note("Sync unavailable.");return;}
-        var codeEl=$("setup-ac-code"),totpEl=$("setup-ac-totp");
-        if(oobePending&&codeEl&&codeEl.value.trim()){
-          var code=codeEl.value.trim();
-          var tcode=totpEl&&totpEl.style.display!=="none"?(totpEl.value||"").trim():"";
-          note(oobePending.mode==="verify"?"Verifying…":"Verifying…");
-          var call=oobePending.mode==="verify"
-            ?api.syncVerify({apiBase:syncApiBase(),email:oobePending.email,password:oobePending.pass,code:code})
-            :api.syncLoginOtp({apiBase:syncApiBase(),email:oobePending.email,password:oobePending.pass,code:code,totp:tcode||undefined});
-          call.then(function(r2){
-            if(r2&&r2.ok){var doneEmail=oobePending?oobePending.email:email;codeEl.value="";codeEl.style.display="none";if(totpEl){totpEl.value="";totpEl.style.display="none";}oobePending=null;loginDone(doneEmail,pass,pwEl);return;}
-            if(r2&&r2.need_totp&&totpEl){totpEl.style.display="";totpEl.focus();note("Also enter your authenticator code.");return;}
-            note(r2&&r2.msg?r2.msg:"Login failed.");
-          }).catch(function(){note("Could not reach the server.");});
-          return;
-        }
-        api.syncLogin({apiBase:syncApiBase(),email:email,password:pass}).then(function(r){
-          if(r&&(r.need_email_otp||r.need_verify)){
-            oobePending={mode:r.need_verify?"verify":"otp",email:email,pass:pass};
-            if(codeEl){codeEl.style.display="";codeEl.value="";codeEl.focus();}
-            if(r.totp&&totpEl){totpEl.style.display="";}
-            note(r.need_verify?"Verify your email first — code was sent. Enter it above, then Log in again.":"Email code sent — enter it above, then Log in again.");
-            return;}
-          if(r&&r.ok){loginDone(email,pass,pwEl);try{activateOnAccount();}catch(e){}}
-          else note(r&&r.msg?r.msg:"Login failed.");
-        }).catch(function(){note("Could not reach the server.");});
-      }
-      function doAccount(mode){
-        var em=$("setup-ac-email"),pw=$("setup-ac-pass");
-        var email=em?em.value.trim():"",pass=pw?pw.value:"";
-        if(!email||pass.length<8){note("Email + 8-character password.");return;}
-        if(mode==="signup"){
-          note("Creating account…");
-          fetch(syncApiBase()+"/api/account/signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass})}).then(function(r){return r.json();}).then(function(j){
-            if(j&&j.ok){
-              // Handle trial key from signup
-              if(j.trial_key){
-                note("Account created! Activating " + (j.trial_hours || 2) + "-hour trial…");
-                api.licActivate(j.trial_key).then(function(res){
-                  if(res && res.ok){
-                    note("Trial activated! Enjoy your " + (j.trial_hours || 2) + "-hour Premium trial.");
-                  }else{
-                    note("Trial activation failed — you can activate manually in Settings.");
-                  }
-                  finishLogin(email,pass,pw);
-                }).catch(function(){note("Trial activation failed — you can activate manually in Settings."); finishLogin(email,pass,pw);});
-              }else{
-                finishLogin(email,pass,pw);
-              }
-            }else if(j&&j.error==="exists"){note("Account exists — logging in…");finishLogin(email,pass,pw);}
-            else note("Signup failed.");
-          }).catch(function(){note("Could not reach the server.");});
-        }else{note("Logging in…");finishLogin(email,pass,pw);}
-      }
-      try{
-        if(api&&api.syncStatus)api.syncStatus().then(function(st){if(st&&st.loggedIn)note("Signed in as "+st.email+".");}).catch(function(){});
-      }catch(e){}
-      var sli=$("setup-ac-login");if(sli)sli.addEventListener("click",function(){doAccount("login");});
-
-      var ssu=$("setup-ac-signup");if(ssu)ssu.addEventListener("click",function(){doAccount("signup");});
-    })();
-    setupBindNav(10);
   }else{
     c.innerHTML=dots+'<div class="setup-grid"><div class="setup-art">'+setupHero()+'</div><div class="setup-body"><div class="setup-name" style="font-size:26px">You are all set</div><div class="setup-sub">Enjoy private browsing with Kastrava.</div></div></div><div class="setup-foot"><button class="setup-btn" id="setup-done">Start Browsing</button></div>';
     $("setup-done").addEventListener("click",finishSetup);
   }
 }
-function finishSetup(){try{if(setupDeviceName&&setupDeviceName.trim())saveSetting("deviceName",setupDeviceName.trim().slice(0,60));saveSetting("searchEngine",setupEngine);saveSetting("theme",setupThemeKey);applyThemeKey(setupThemeKey);saveSetting("tracking",setupTracking);saveSetting("startup",setupStartup);saveSetting("showNtpClock",setupNtpClock);applyNtpClock(setupNtpClock);saveSetting("showNtpLogo",setupNtpLogo);applyNtpLogo(setupNtpLogo);saveSetting("setupDone","1");}catch(e){}var w=$("setup-wizard");if(w)w.classList.remove("visible");}
-function setupRestart(){setupDeviceName=settings.deviceName||"";setupEngine=settings.searchEngine||"kastravasearch";setupThemeKey="light-0";try{applyThemeKey("light-0");}catch(e){}setupTracking=settings.tracking||"strict";setupStartup=settings.startup||"last";setupNtpClock=settings.showNtpClock||"on";setupNtpLogo=settings.showNtpLogo||"on";setupStep=0;renderSetup();var w=$("setup-wizard");if(w)w.classList.add("visible");}
+function finishSetup(){try{saveSetting("searchEngine",setupEngine);saveSetting("theme",setupThemeKey);applyThemeKey(setupThemeKey);saveSetting("tracking",setupTracking);saveSetting("startup",setupStartup);saveSetting("showNtpClock",setupNtpClock);applyNtpClock(setupNtpClock);saveSetting("showNtpLogo",setupNtpLogo);applyNtpLogo(setupNtpLogo);saveSetting("setupDone","1");}catch(e){}var w=$("setup-wizard");if(w)w.classList.remove("visible");}
+function setupRestart(){setupEngine=settings.searchEngine||"duckduckgo";setupThemeKey="light-0";try{applyThemeKey("light-0");}catch(e){}setupTracking=settings.tracking||"strict";setupStartup=settings.startup||"last";setupNtpClock=settings.showNtpClock||"on";setupNtpLogo=settings.showNtpLogo||"on";setupStep=0;renderSetup();var w=$("setup-wizard");if(w)w.classList.add("visible");}
 function maybeShowSetup(){try{if(settings.setupDone!=="1"){setupRestart();}}catch(e){}}
 var confirmCb=null;
 function showConfirmModal(cb,opts){  opts=opts||{};
@@ -4781,7 +4736,7 @@ function closeSettings(){
   $("settings-page").classList.remove("visible");
   var bd=$("settings-backdrop");if(bd)bd.classList.remove("show");
 }
-/* ===== Pro UI-rearrangement canvas ===== */
+/* ===== Toolbar layout canvas ===== */
 var TB_LEFT=["btn-back","btn-fwd","btn-reload","btn-home"];
 var TB_RIGHT=["btn-pip","btn-reader","btn-split","btn-radar","btn-more","btn-menu","new-tab-btn","ext-toolbar-btn"];
 var TB_LABELS={"btn-back":"Back","btn-fwd":"Forward","btn-reload":"Reload","btn-home":"Home","btn-pip":"Picture-in-Picture","btn-reader":"Reader Mode","btn-split":"Split View","btn-radar":"Tracking Radar","btn-more":"More","btn-menu":"Settings","new-tab-btn":"New Tab","ext-toolbar-btn":"Extensions"};
@@ -4857,7 +4812,7 @@ function openToolbarCanvas(){
 }
 function renderSettingsNav(){
   var nav=$("settings-nav");
-  var NAVKEY={premium:"navPremium",ai:"navAI",sync:"navAccount",general:"navGeneral",appearance:"navAppearance",search:"navSearch",privacy:"navPrivacy",shortcuts:"navShortcuts",accessibility:"navA11y",system:"navSystem",reset:"navReset",about:"navAbout",extensions:"navExtensions"};var secs=[{id:"premium",l:"Account & plans"},{id:"ai",l:"AI & tools"},{id:"sync",l:"Account"},{id:"general",l:"General"},{id:"appearance",l:"Appearance"},{id:"search",l:"Search Engine"},{id:"privacy",l:"Privacy & Security"},{id:"shortcuts",l:"Shortcuts"},{id:"accessibility",l:"Accessibility"},{id:"system",l:"System"},{id:"reset",l:"Reset Settings"},{id:"about",l:"About"},{id:"extensions",l:"Extensions"}];
+  var NAVKEY={premium:"navPremium",ai:"navAI",general:"navGeneral",appearance:"navAppearance",search:"navSearch",privacy:"navPrivacy",shortcuts:"navShortcuts",accessibility:"navA11y",system:"navSystem",reset:"navReset",about:"navAbout",extensions:"navExtensions"};var secs=[{id:"premium",l:"Plans & billing"},{id:"ai",l:"AI & tools"},{id:"general",l:"General"},{id:"appearance",l:"Appearance"},{id:"search",l:"Search"},{id:"privacy",l:"Privacy & Security"},{id:"shortcuts",l:"Shortcuts"},{id:"accessibility",l:"Accessibility"},{id:"system",l:"System"},{id:"reset",l:"Reset Settings"},{id:"about",l:"About"},{id:"extensions",l:"Extensions"}];
   nav.innerHTML="<input type=\"text\" class=\"sn-search\" id=\"sn-search\" data-i18n-ph=\"snSearchPh\" placeholder=\"Search settings\" spellcheck=\"false\" autocomplete=\"off\">"+secs.map(function(s){var alpha=s.id==="extensions"?"<span class=\"tag-alpha\">ALPHA</span>":"";if(s.id==="extensions"){return "<div class=\"sn-item\" data-s=\""+s.id+"\"><span data-i18n=\""+(NAVKEY[s.id]||s.id)+"\">"+t(NAVKEY[s.id]||s.id)+"</span>"+alpha+"</div>";}return "<div class=\"sn-item\" data-s=\""+s.id+"\" data-i18n=\""+(NAVKEY[s.id]||s.id)+"\">"+t(NAVKEY[s.id]||s.id)+"</div>";}).join("");
   var snInp=$("sn-search");
   if(snInp)snInp.addEventListener("input",function(){
@@ -4913,10 +4868,10 @@ function renderSettingsSection(id){
     refreshExtList();
     return;
   }
-  else if(id==="premium"){h="<h3>Account &amp; plans</h3>";
+  else if(id==="premium"){h="<h3>"+t("navPremium")+"</h3>";
     h+="<div class=\"desc\" style=\"margin-bottom:12px\">Manage your subscription and billing. Core browser features are free for everyone. <b>\u20B9199 for 30 days (~$19), up to 10 devices.</b> <span style=\"font-size:12px;color:var(--c-text2);font-weight:500\">Or \u20B949/day (~$4.99). Manual renewal by default.</span></div>";
     h+="<div class=\"sg\"><div class=\"lbl\">Your Machine Code</div><div style=\"display:flex;gap:8px;align-items:center\"><code id=\"pm-machine\" style=\"flex:1;word-break:break-all;font-size:12px\">"+(LIC.machine||"…")+"</code><button class=\"btn-sm\" id=\"pm-copy\">Copy</button></div><div class=\"desc\">This code identifies <b>this device</b> on your account. One key covers up to 10 devices.</div></div>";
-    h+="<div class=\"sg\"><div class=\"lbl\">Device Nickname</div><div style=\"display:flex;gap:8px;align-items:center\"><input id=\"s-devnick\" type=\"text\" maxlength=\"60\" placeholder=\"e.g. Office PC\" value=\""+esc(settings.deviceName||"")+"\" style=\"flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px\"></div><div class=\"desc\">Shown on your account dashboard instead of a bare hostname. Applies on next activation or sync.</div></div>";
+    h+="<div class=\"sg\"><div class=\"lbl\">Device Nickname</div><div style=\"display:flex;gap:8px;align-items:center\"><input id=\"s-devnick\" type=\"text\" maxlength=\"60\" placeholder=\"e.g. Office PC\" value=\""+esc(settings.deviceName||"")+"\" style=\"flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px\"></div><div class=\"desc\">Shown for this device in your account. Applies on next activation or sync.</div></div>";
     if(LIC.activated){
       var stColor=LIC.grace?"#e65100":"#2e7d32";
       var stText=LIC.grace?"\u26A0 Plan ended \u2014 grace until "+(LIC.expiresAt?new Date(LIC.expiresAt).toLocaleDateString():"soon")+". Renew to keep Premium.":"\u2713 Premium active on this device.";
@@ -4926,7 +4881,7 @@ function renderSettingsSection(id){
       if(LIC.reason==="expired"){
         h+="<div class=\"sg\"><div class=\"lbl\">Status</div><div class=\"desc\" style=\"font-weight:600;color:#c62828\">\u2716 Premium expired \u2014 renew from \u20B949/day (~$4.99). Manual by default.</div></div>";
       }
-      h+="<div class=\"sg\" id=\"s-licneed\"><div class=\"lbl\">Premium needs an account</div><div class=\"desc\">Log in under Account — the account key activates this device itself, up to 10 devices. No keys to paste, even after updating.</div><div style=\"margin-top:8px;display:flex;gap:8px;flex-wrap:wrap\"><button class=\"btn-sm btn-accent\" id=\"s-licgoacc\">Open Account</button></div></div>";
+      h+="<div class=\"sg\" id=\"s-licneed\"><div class=\"lbl\">Sign in to activate this plan</div><div class=\"desc\">Sign in to activate this device. Your plan covers up to 10 devices.</div><div style=\"margin-top:8px;display:flex;gap:8px;flex-wrap:wrap\"><button class=\"btn-sm btn-accent\" id=\"s-licgoacc\">Sign in</button></div></div>";
       h+="<div class=\"sg\" style=\"display:flex;gap:8px;flex-wrap:wrap\">"+(LIC.reason==="expired"?"<button class=\"btn-sm btn-accent\" id=\"s-licrenew\">Renew Premium</button>":"")+"<button class=\"btn-sm\" id=\"s-licbuy\">Buy Premium</button></div>";
       h+="<div class=\"desc\" id=\"s-licgeo\" style=\"margin-top:6px\">No key yet? Buy at <a href=\"#\" id=\"s-licbuylink\" style=\"color:var(--accent)\">store.kastrava.in/#premium</a> \u2014 you'll get a key instantly after payment (Razorpay in India, PayPal elsewhere). Plans from \u20B949/day (~$4.99). Manual renewal.</div>";
     }
@@ -4935,15 +4890,6 @@ $
     // Referral Program section
     if(isPremium()){
       h+="<div class=\"sg\" style=\"margin-top:16px\"><div class=\"lbl\">Referral Program</div><div class=\"desc\">Share your link. When someone signs up and makes their first purchase, they get <b>30 days Premium free</b> and you earn <b>20% cashback</b>.</div><div id=\"referral-out\" style=\"margin-top:10px\"><button class=\"btn-sm btn-accent\" id=\"s-referral-load\">Load referral info</button></div></div>";
-
-  }
-  else if(id==="sync"){h="<h3>Account</h3>";
-    {
-      h+="<div class=\"sg\"><div class=\"lbl\">Kastrava account</div><div class=\"desc\">Same login as kastrava.in/account.html. Bookmarks and settings sync encrypted.</div><div id=\"sy-status\" class=\"desc\" style=\"margin-top:6px\">Checking…</div></div>";
-      h+="<div class=\"sg\" id=\"sy-form\"><div class=\"lbl\" id=\"sy-form-title\">Log in</div><div class=\"desc\" id=\"sy-form-desc\" style=\"margin-bottom:6px\">Optional — bookmarks, settings and history stay on this device with or without an account.</div><div id=\"sy-creds\"><input id=\"sy-email\" type=\"email\" placeholder=\"you@example.com\" autocomplete=\"email\" style=\"width:100%;margin:6px 0;padding:9px 12px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px\"><input id=\"sy-code\" inputmode=\"numeric\" maxlength=\"6\" placeholder=\"Email code\" autocomplete=\"one-time-code\" style=\"width:100%;margin:0 0 6px;padding:9px 12px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px;display:none\"><input id=\"sy-totp\" inputmode=\"numeric\" maxlength=\"6\" placeholder=\"2FA code (if enabled)\" autocomplete=\"one-time-code\" style=\"width:100%;margin:0 0 6px;padding:9px 12px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px;display:none\"><input id=\"sy-pass\" type=\"password\" placeholder=\"Password\" autocomplete=\"current-password\" style=\"width:100%;margin:0 0 6px;padding:9px 12px;border-radius:8px;border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);font-family:inherit;font-size:13px\"></div><div style=\"display:flex;gap:8px;margin-top:4px\"><button class=\"btn-sm btn-accent\" id=\"sy-login\">Log in</button><button class=\"btn-sm\" id=\"sy-logout\">Log out</button><button class=\"btn-sm\" id=\"sy-now\">Sync now</button></div><div id=\"sy-msg\" class=\"desc\" style=\"margin-top:6px\"></div></div>";
-      h+="<div class=\"sg\" id=\"sy-devrow\"><div class=\"lbl\">Devices on this key</div><div class=\"desc\">Up to 10 per key. Remove one to free its slot.</div><div id=\"sy-devices\" class=\"desc\" style=\"margin-top:6px\">—</div></div>";
-      h+="<div class=\"sg\"><div class=\"lbl\">Advanced settings</div><div class=\"desc\">Devices, keys and sync on the web dashboard.</div><div style=\"margin-top:8px\"><button class=\"btn-sm\" id=\"sy-advanced\">Open account dashboard</button></div></div>";
-      h+="<div class=\"sg\" id=\"sy-licrow\" style=\"display:none\"><div class=\"lbl\">Premium key on file</div><div class=\"desc\">Synced from another device — reference only. Keys stay on your account.</div><div class=\"mono\" id=\"sy-lickey\" style=\"margin:6px 0;font-size:13px\"></div><button class=\"btn-sm\" id=\"sy-activate\">Activate on this device</button></div>";
     }
   }
   else if(id==="ai"){h="<h3>AI &amp; tools</h3>";
@@ -5079,9 +5025,10 @@ $
     h+="<div class=\"sg"+"\"><div style=\"flex:1\"><div class=\"lbl\">Tab Coloring</div><div class=\"desc\">Color-code tabs by domain or custom color for easy identification.</div></div><div class=\"checkbox-wrapper-10\"><input type=\"checkbox\" id=\"s-tabcoloring\" class=\"tgl tgl-flip\""+"><label for=\"s-tabcoloring\" data-tg-on=\"On\" data-tg-off=\"Off\" class=\"tgl-btn\""+"></label></div></div>";
     h+="<div class=\"sg\" id=\"tabcoloring-opts\" style=\"display:"+(settings.tabColoring==="on"?"block":"none")+";margin-left:24px\"><div class=\"lbl\">Tab Color</div><input type=\"color\" id=\"s-tabcolor\" style=\"width:36px;height:28px;padding:0;border:1px solid var(--c-border);border-radius:6px;background:none;cursor:pointer\"></div>";
   }
-    h+="<div class=\"sg\"><div class=\"lbl\">Default Search Engine</div><select id=\"s-se\"><option value=\"kastravasearch\">KastravaSearch (Default, RC)</option><option value=\"duckduckgo\">DuckDuckGo</option><option value=\"brave\">Brave Search</option><option value=\"google\">Google</option><option value=\"ecosia\">Ecosia</option><option value=\"custom\">Custom URL…</option></select><div class=\"desc\">Choose any supported search provider or enter a custom search URL.</div></div>";
-    h+="<div class=\"sg\"><div class=\"lbl\">Custom Engine URL</div><input id=\"s-customengine\" type=\"text\" placeholder=\"https://example.com/search?q=%s\"><div class=\"desc\">Use %s where the query goes. Used when Custom URL is selected.</div></div>";
-    h+="<div class=\"sg\"><div class=\"lbl\">Current Engine URL</div><div class=\"desc\" style=\"word-break:break-all\">"+esc(SEARCH_ENGINES[settings.searchEngine]||SEARCH_ENGINES.kastravasearch)+"</div></div>";
+  else if(id==="search"){h="<h3>"+t("hSearch")+"</h3>";
+    h+="<div class=\"desc\">"+t("searchWebDesc")+"</div>";
+    h+="<div class=\"sg\"><div class=\"lbl\">"+t("searchDefault")+"</div><select id=\"s-se\"><option value=\"duckduckgo\">DuckDuckGo</option><option value=\"brave\">Brave Search</option><option value=\"google\">Google</option><option value=\"bing\">Microsoft Bing</option><option value=\"yahoo\">Yahoo</option><option value=\"ecosia\">Ecosia</option><option value=\"custom\">"+t("searchCustomOption")+"</option></select><div class=\"desc\">"+t("searchApplies")+"</div></div>";
+    h+="<div class=\"sg\" id=\"custom-engine-setting\" style=\"display:"+(settings.searchEngine==="custom"?"block":"none")+"\"><div class=\"lbl\">"+t("searchCustom")+"</div><input id=\"s-customengine\" type=\"url\" placeholder=\"https://example.com/search?q=%s\" style=\"width:100%\"><div class=\"desc\">"+t("searchCustomHint")+"</div></div>";
   }
   else if(id==="privacy"){h="<h3>Privacy &amp; Security</h3>";
     h+="<div class=\"sg-switch\"><div style=\"flex:1\"><div class=\"lbl\">JavaScript</div><div class=\"desc\">Block scripts everywhere. Breaks most sites — use per-site shields for exceptions.</div></div><div class=\"checkbox-wrapper-10\"><input type=\"checkbox\" id=\"s-jsglobal\" class=\"tgl tgl-flip\"><label for=\"s-jsglobal\" data-tg-on=\"On\" data-tg-off=\"Off\" class=\"tgl-btn\"></label></div></div>";
@@ -5173,8 +5120,7 @@ function bindSettingsEvents(id){
   function sv(k,v){saveSetting(k,v);}
   function setSel(elId,v){var el=$(elId);if(el&&v)el.value=v;}
   try{
-    if(id==="sync"){bindSyncPanel();}
-    else if(id==="general"){
+    if(id==="general"){
       setSel("s-lang",settings.lang||"en");
       bindChange("s-lang",function(v){var code=(v&&/^[a-z]{2}$/.test(v))?v:"en";sv("lang",code);loadLocale(code).then(function(){try{applyLang();}catch(e){}try{renderSettingsNav();}catch(e){}try{renderSettingsSection("general");bindSettingsEvents("general");}catch(e){}});});
       setSel("s-startup",settings.startup);
@@ -5477,9 +5423,9 @@ function bindSettingsEvents(id){
         toast("Theme deleted.");
       };
     }else if(id==="search"){
-      var se=$("s-se");if(se)se.value=settings.searchEngine||"kastravasearch";
+      var se=$("s-se");if(se){se.value=settings.searchEngine||"duckduckgo";if(!se.value)se.value="duckduckgo";}
       var ce=$("s-customengine");if(ce){ce.value=settings.customEngine||"";ce.addEventListener("change",function(e){var v=e.target.value.trim();sv("customEngine",v);});}
-      var seCh=$("s-se");if(seCh)seCh.addEventListener("change",function(e){var v=e.target.value;sv("searchEngine",v);});
+      var seCh=$("s-se");if(seCh)seCh.addEventListener("change",function(e){var v=e.target.value;sv("searchEngine",v);var box=$("custom-engine-setting");if(box)box.style.display=v==="custom"?"block":"none";});
     }else if(id==="privacy"){
       setSel("s-tracking",settings.tracking);
       setCheck("s-dnt","on",settings.dnt);
@@ -5630,12 +5576,12 @@ function bindSettingsEvents(id){
         }}
       }).catch(function(){});}catch(e){}
       try{refreshStoreOwned();}catch(e){}
-      var ga=$("s-licgoacc");if(ga)ga.addEventListener("click",function(){var it=document.querySelector('.settings-nav .sn-item[data-s="sync"]');if(it)it.click();else renderSettingsSection("sync");});
+      var ga=$("s-licgoacc");if(ga)ga.addEventListener("click",function(){if(api&&api.openExternal)api.openExternal("https://account.kastrava.in");});
       var mce=$("s-lickey");
       var act=$("s-licactivate");if(act)act.addEventListener("click",function(){activatePremium(mce?mce.value.trim():"");});
       var buy=$("s-licbuy");if(buy)buy.addEventListener("click",function(){openOobBuy(LIC.machine);});
       var dn=$("s-devnick");
-      if(dn)dn.addEventListener("change",function(){sv("deviceName",dn.value.trim().slice(0,60));saveSetting("deviceName",dn.value.trim().slice(0,60));toast("Nickname saved — shows on your dashboard after next activation.");});
+      if(dn)dn.addEventListener("change",function(){sv("deviceName",dn.value.trim().slice(0,60));saveSetting("deviceName",dn.value.trim().slice(0,60));toast("Nickname saved — shown in your account after the next activation.");});
       try{
         if(!$("s-licbuy").dataset.geo&&window.fetch){
           $("s-licbuy").dataset.geo="1";
@@ -5656,7 +5602,7 @@ function bindSettingsEvents(id){
       // Referral Program
       var rl=$("s-referral-load");if(rl)rl.addEventListener("click",function(){rl.disabled=true;rl.textContent="Loading...";api.referralInfo().then(function(r){rl.disabled=false;rl.textContent="Load referral info";if(!r||!r.ok){toast("Failed to load referral info");return;}var c=r.config;var out=$("referral-out");if(out){out.innerHTML="<div style=\"margin-bottom:12px\"><div class=\"rowline\"><span>Your referral code</span><span class=\"mono\" style=\"font-size:14px;letter-spacing:1px\">"+esc(c.code)+"</span></div><div class=\"rowline\"><span>Referral link</span><span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\"><input id=\"ref-link\" readonly value=\""+esc(c.link)+"\" style=\"width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font-family:var(--mono);font-size:12px\"></span></div><div style=\"display:flex;gap:8px;margin-top:8px\"><button class=\"btn btn-ghost\" id=\"ref-copy\" style=\"flex:1\">Copy link</button><button class=\"btn btn-primary\" id=\"ref-share\" style=\"flex:1\">Share</button></div></div><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px\"><div class=\"stat\" style=\"padding:10px\"><div class=\"k\">Total referrals</div><div class=\"v\">"+esc(r.count)+"</div></div><div class=\"stat\" style=\"padding:10px\"><div class=\"k\">First purchases</div><div class=\"v\">"+esc(r.purchase_rewarded)+"</div></div><div class=\"stat\" style=\"padding:10px\"><div class=\"k\">Pending</div><div class=\"v\">"+esc(r.purchase_pending)+"</div></div><div class=\"stat\" style=\"padding:10px\"><div class=\"k\">Your cashback</div><div class=\"v\">\u20B9"+esc((r.total_cashback_paise/100).toFixed(2))+"</div></div><div class=\"stat\" style=\"padding:10px\"><div class=\"k\">Premium earned</div><div class=\"v\">"+esc(r.total_reward_days)+" days</div></div></div>"+(r.referrals&&r.referrals.length?"<div style=\"margin-top:14px\"><div class=\"fine\" style=\"font-weight:600;margin-bottom:6px\">Your referrals</div>"+r.referrals.map(function(rf){var status=rf.purchase_rewarded?'<span class=\"pill on\">Rewarded</span>':'<span class=\"pill warn\">Pending</span>';return '<div class=\"rowline\" style=\"padding:8px 0;border-top:1px solid var(--line)\"><span>'+esc(rf.email)+'<br><span class=\"fine\">Joined '+esc((rf.joined_at||'').slice(0,10))+'</span></span><span>'+status+'</span></div>';}).join('')+'</div>':'<p class=\"fine\" style=\"margin-top:10px\">No referrals yet.</p>');}var rc=$("ref-copy");if(rc)rc.addEventListener("click",function(){var inp=$("ref-link");inp.select();document.execCommand("copy");var ot=rc.textContent;rc.textContent="Copied!";setTimeout(function(){rc.textContent=ot;},1500);});var rs=$("ref-share");if(rs)rs.addEventListener("click",function(){if(navigator.share){navigator.share({title:"Kastrava Referral",text:"Join Kastrava with my link \u2014 get 30 days Premium free on first purchase!",url:c.link}).catch(function(){});}else{alert("Sharing not supported on this browser. Use the Copy button.");}});});});
     }else if(id==="reset"){
-      function doResetSettings(){var keepT=settings.customThemes||[],keepL=settings.customLogo||"",keepW=settings.customWallpaper||"";settings={setupDone:"1",searchEngine:"kastravasearch",accent:"#4fc3f7",fontSize:"12",reduceAnimations:"off",hwAcc:"on",dnt:"on",tracking:"strict",suggest:"off",bookmarkBar:"auto",startup:"last",confirmClose:"off",historyEnabled:"on",bookmarksEnabled:"on",cookies:"off",lang:"en",location:"block",zoom:"100",uiRadius:"medium",speedDial:"comfortable",showHomeBtn:"off",showCopyBtn:"on",showNtpClock:"on",showNtpLogo:"on",tabLayout:"horizontal",vtabsCollapsed:"off",shortcuts:{},uiStyle:"firefox",sleepTabs:"off",siteShields:{},jsGlobal:"on",images:"on",webrtcMode:"disable",doh:"off",proxy:{enabled:false},startupUrls:"",showFullUrls:"off",ntpQuick:"on",ntpSearch:"on",ntpBg:"default",ntpTiles:"8",tabFavicons:"on",clearHistoryOnExit:"off",historyKeep:"0",maxTabs:"0",askDlLoc:"off",dlDir:"",maxSuggestions:"8",launchMaximized:"off",sendReferrer:"off",cursorFx:"off",cursorFxMode:"color",cursorFxColor:"#4fc3f7",cursorFxForce:"medium",cursorFxSize:"medium",blobFx:"off",blobColor:"#2f6fed",blobCount:"3",blobSize:"medium",blobOpacity:"0.6",blobShape:"circle",glassFx:"off",glassColor:"#3b82f6",glassShape:"sphere",glassSize:"medium",glassOpacity:"0.5",particleFx:"off",particleColor:"#3b82f6",particleSize:"medium",particleDensity:"medium",clickSparkFx:"off",clickSparkColor:"#ffffff",clickSparkSize:"medium",clickSparkCount:"8",clickSparkDuration:"400",pixelTrailFx:"off",pixelTrailColor:"#ffffff",pixelTrailGrid:"medium",pixelTrailTrail:"medium",ribbonsFx:"off",ribbonsColor:"#2f6fed",ribbonsThickness:"medium",ribbonsPoints:"50",cursorStyle:"system",cursorStyleColor:"#ffffff",customThemes:keepT,customLogo:keepL,customWallpaper:keepW,proximaLogo:"",aiEnabled:"off",aiProvider:"ollama",aiApiKey:"",aiApiBase:"http://127.0.0.1:11434",aiModel:"llama3"};if(api&&api.setSetting){Object.keys(settings).forEach(function(k){api.setSetting(k,settings[k]);});}document.documentElement.style.cssText="";applyFontSize("12");applyReduceAnim("off");applyUiRadius("medium");applySpeedDial("comfortable");applyHomeBtn("off");applyCopyBtn("on");applyNtpClock("on");applyNtpLogo("on");applyTabLayout("horizontal");applyVtabsCollapsed("off");applyBookmarkBar("auto");applyHistoryEnabled("on");applyBookmarksEnabled("on");applyAllFx();toast("Settings reset.");}
+      function doResetSettings(){var keepT=settings.customThemes||[],keepL=settings.customLogo||"",keepW=settings.customWallpaper||"";settings={setupDone:"1",searchEngine:"duckduckgo",accent:"#4fc3f7",fontSize:"12",reduceAnimations:"off",hwAcc:"on",dnt:"on",tracking:"strict",suggest:"off",bookmarkBar:"auto",startup:"last",confirmClose:"off",historyEnabled:"on",bookmarksEnabled:"on",cookies:"off",lang:"en",location:"block",zoom:"100",uiRadius:"medium",speedDial:"comfortable",showHomeBtn:"off",showCopyBtn:"on",showNtpClock:"on",showNtpLogo:"on",tabLayout:"horizontal",vtabsCollapsed:"off",shortcuts:{},uiStyle:"firefox",sleepTabs:"off",siteShields:{},jsGlobal:"on",images:"on",webrtcMode:"disable",doh:"off",proxy:{enabled:false},startupUrls:"",showFullUrls:"off",ntpQuick:"on",ntpSearch:"on",ntpBg:"default",ntpTiles:"8",tabFavicons:"on",clearHistoryOnExit:"off",historyKeep:"0",maxTabs:"0",askDlLoc:"off",dlDir:"",maxSuggestions:"8",launchMaximized:"off",sendReferrer:"off",cursorFx:"off",cursorFxMode:"color",cursorFxColor:"#4fc3f7",cursorFxForce:"medium",cursorFxSize:"medium",blobFx:"off",blobColor:"#2f6fed",blobCount:"3",blobSize:"medium",blobOpacity:"0.6",blobShape:"circle",glassFx:"off",glassColor:"#3b82f6",glassShape:"sphere",glassSize:"medium",glassOpacity:"0.5",particleFx:"off",particleColor:"#3b82f6",particleSize:"medium",particleDensity:"medium",clickSparkFx:"off",clickSparkColor:"#ffffff",clickSparkSize:"medium",clickSparkCount:"8",clickSparkDuration:"400",pixelTrailFx:"off",pixelTrailColor:"#ffffff",pixelTrailGrid:"medium",pixelTrailTrail:"medium",ribbonsFx:"off",ribbonsColor:"#2f6fed",ribbonsThickness:"medium",ribbonsPoints:"50",cursorStyle:"system",cursorStyleColor:"#ffffff",customThemes:keepT,customLogo:keepL,customWallpaper:keepW,aiEnabled:"off",aiProvider:"ollama",aiApiKey:"",aiApiBase:"http://127.0.0.1:11434",aiModel:"llama3"};if(api&&api.setSetting){Object.keys(settings).forEach(function(k){api.setSetting(k,settings[k]);});}document.documentElement.style.cssText="";applyFontSize("12");applyReduceAnim("off");applyUiRadius("medium");applySpeedDial("comfortable");applyHomeBtn("off");applyCopyBtn("on");applyNtpClock("on");applyNtpLogo("on");applyTabLayout("horizontal");applyVtabsCollapsed("off");applyBookmarkBar("auto");applyHistoryEnabled("on");applyBookmarksEnabled("on");applyAllFx();toast("Settings reset.");}
       var rs=$("s-reset");if(rs)rs.addEventListener("click",function(){showConfirmModal(function(){doResetSettings();},{title:"Reset all settings?",desc:"Restore all settings to defaults. This cannot be reverted!"});});
       var ra=$("s-resetall");if(ra)ra.addEventListener("click",function(){showConfirmModal(function(){doResetSettings();clearAllData();},{title:"Reset everything?",desc:"Restore defaults and delete all history, bookmarks and top sites. This cannot be reverted!"});});
       var sr=$("s-setupreplay");if(sr)sr.addEventListener("click",function(){try{saveSetting("setupDone","");}catch(e){}setupRestart();});
@@ -5968,35 +5914,6 @@ var W=window;
 function applyChrome(light){ document.body.classList.toggle('chrome-light', !!light); document.body.classList.toggle('chrome-dark', !light); }
 
 
-// ===== LOCALHOST DASHBOARD (unified, with health probes) =====
-var LOCALHOST_PORTS=[3000,3001,4000,5000,7000,8000,8080,9000,5173,4200];
-function checkPort(port,cb){
-  try{var x=new XMLHttpRequest();x.timeout=1500;x.open('GET','http://localhost:'+port,true);x.onload=function(){cb(true);};x.onerror=function(){cb(false);};x.ontimeout=function(){cb(false);};x.send();}catch(e){cb(false);}
-}
-function renderLocalhostGrid(container){
-  var grid=container||document.getElementById('localhost-grid'); if(!grid) return;
-  grid.innerHTML=LOCALHOST_PORTS.map(function(p){return '<div class="tool-card" data-port="'+p+'" style="padding:12px;cursor:pointer;position:relative"><div style="position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--c-text2);opacity:.3" id="lh-dot-'+p+'"></div><div style="font-weight:600">localhost:'+p+'</div><div style="font-size:11px;color:var(--c-text2)">http://localhost:'+p+'</div></div>';}).join('');
-  var pending=LOCALHOST_PORTS.length,online=0;
-  grid.querySelectorAll('.tool-card').forEach(function(c){
-    c.addEventListener('click',function(){var p=c.dataset.port;if(W.addTab) W.addTab('http://localhost:'+p);});
-    var p=parseInt(c.dataset.port);
-    checkPort(p,function(ok){
-      var dot=document.getElementById('lh-dot-'+p);
-      if(dot){dot.style.background=ok?'#4caf50':'#f28b82';dot.style.opacity='1';dot.title=ok?'Online':'Offline';}
-      if(ok)online++;
-      if(--pending===0&&online===0){
-        var hint=document.getElementById('localhost-hint');
-        if(!hint){hint=document.createElement('div');hint.id='localhost-hint';grid.parentElement.appendChild(hint);}
-        hint.style.cssText='padding:4px 16px 16px;font-size:12px;color:var(--c-text2)';
-        hint.textContent='Nothing running. Start something — e.g. python3 -m http.server 3000 — and it lights up here.';
-      }
-    });
-  });
-}
-var go=document.getElementById('localhost-go');var custom=document.getElementById('localhost-custom');
-if(go) go.addEventListener('click',function(){var v=custom.value.trim();if(!v)return;var url=v.startsWith('http')?v:'http://'+v;if(W.addTab)W.addTab(url);});
-setTimeout(function(){renderLocalhostGrid();},600);
-
 // ===== DEVTOOLS =====
 window.toggleDevTools=async function(){
   var at=W.activeTab; if(!at){return;}
@@ -6033,7 +5950,6 @@ var COMMANDS=[
   {name:'History',icon:'\u23F3',action:function(){W.openSideTab('history');}},
   {name:'Bookmarks',icon:'\u2B50',action:function(){W.openSideTab('bookmarks');}},
   {name:'Downloads',icon:'\u2B07\uFE0F',action:function(){W.addTab('about:kastget');}},
-  {name:'Localhost Dashboard',icon:'\uD83D\uDDA5\uFE0F',action:function(){W.addTab('about:localhost');}},
   {name:'Settings',icon:'\u2699\uFE0F',action:function(){W.openSettings();}},
   {name:'Zoom In',icon:'\uD83D\uDD0D',action:function(){var at=W.activeTab;if(at&&at.wv){var s=W.settings;var z=parseInt(s.zoom)||100;s.zoom=String(Math.min(200,z+10));try{at.wv.setZoomFactor((z+10)/100);}catch(e){}}}},
   {name:'Zoom Out',icon:'\uD83D\uDD0D',action:function(){var at=W.activeTab;if(at&&at.wv){var s=W.settings;var z=parseInt(s.zoom)||100;s.zoom=String(Math.max(25,z-10));try{at.wv.setZoomFactor((z-10)/100);}catch(e){}}}},
@@ -6047,7 +5963,6 @@ var COMMANDS=[
   {name:'Focus Address Bar',icon:'\u2316',action:function(){W.focusOmnibox();},keys:'Ctrl+L'},
   {name:'Copy Page URL',icon:'\uD83D\uDCCB',action:function(){var at=W.activeTab;if(at&&at.url&&W.copyText){W.copyText(at.url);if(W.toast)W.toast('URL copied');}}},
   {name:'Full-Page Screenshot',icon:'\uD83D\uDCF8',action:function(){W.shotFullPage();}},
-  {name:'Sync Now',icon:'\uD83D\uDD04',action:function(){W.syncNowAction();}},
   {name:'Sleep Tab',icon:'\uD83D\uDCA4',action:function(){var at=W.activeTab;if(at&&W.tabs){var t=W.tabs.filter(function(x){return x.id===at.id;})[0];if(t&&window.sleepTab)window.sleepTab(t);}}}
 ,
   {name:"Duplicate Tab",icon:"\u29C9",action:function(){var at=W.activeTab;if(at&&W.duplicateTab)W.duplicateTab();},keys:"Ctrl+Shift+D"},

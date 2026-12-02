@@ -39,8 +39,6 @@
     <string name="checking_key">Verificando a chave da conta…</string>
     <string name="activating">Ativando…</string>
     <string name="stopping">Interrompendo o Premium…</string>
-
-    <string name="search_premium_only">Essa busca é exclusiva do Premium</string>
     <string name="applies_to_tabs">Aplica-se às abas</string>
     <string name="up_to_date">Atualizado.</string>
     <string name="checking">Verificando...</string>

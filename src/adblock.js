@@ -215,7 +215,7 @@ const NEVER_BLOCK = new Set([
   'api.razorpay.com', 'checkout.razorpay.com',
   'paypal.com', 'www.paypal.com', 'paypalobjects.com',
   'kastrava.in', 'store.kastrava.in', 'api.kastrava.in',
-  'search.kastrava.in', 'account.kastrava.in'
+  'account.kastrava.in'
 ])
 
 // Known ad-serving hosts that are always blocked (supplements EasyList).

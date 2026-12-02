@@ -54,7 +54,7 @@ PROTECTED = [
     r'</?[a-zA-Z][^>\s]*(?:\s[^>]*)?>',               # HTML tags (site values)
     r'&(?:[a-zA-Z][a-zA-Z0-9]*|#\d+|#x[0-9a-fA-F]+);',  # XML/HTML entities
     r'https?://[^\s<>"\',;]+', r'[\w.+-]+@[\w.-]+\.\w+',
-    r'KastravaSearch', r'Kastrava', r'GPLv3', r'GPL',
+    r'DuckDuckGo', r'Kastrava', r'GPLv3', r'GPL',
     r'Chromium', r'Electron', r'DevTools', r'Razorpay', r'PayPal',
     r'DuckDuckGo', r'Ecosia', r'GitHub', r'AppImage', r'APK',
     r'Linux', r'Windows', r'Android', r'\bPremium\b',
