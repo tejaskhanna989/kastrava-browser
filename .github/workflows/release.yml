@@ -22,6 +22,10 @@ on:
         description: 'Build macOS app'
         type: boolean
         default: true
+      release_version:
+        description: 'Optional tag to publish from this build (e.g. v102.0.1)'
+        type: string
+        default: ''
   push:
     tags: ["v*"]
 
@@ -33,7 +37,7 @@ env:
 
 jobs:
   windows:
-    if: ${{ inputs.build_windows != 'false' }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_windows }}
     runs-on: windows-latest
     timeout-minutes: 60
     outputs:
@@ -75,8 +79,11 @@ jobs:
         run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
 
   linux:
-    if: ${{ inputs.build_linux != 'false' }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_linux }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
     timeout-minutes: 60
     outputs:
       version: ${{ steps.get-version.outputs.version }}
@@ -100,10 +107,74 @@ jobs:
         env:
           KAS_API: https://api.kastrava.in
           KAS_STORE: https://kastrava.in
-      - name: Package Linux AppImage
+      - name: Package Linux formats
         run: npx electron-builder --linux --x64 --publish never
         env:
           ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache
+      - name: Build Arch package
+        id: arch-build
+        run: |
+          set +e
+          version=$(node -p "require('./package.json').version")
+          sed -i -E "s/^pkgver=.*/pkgver=${version}/" packaging/arch/PKGBUILD
+          status=$?
+          docker_status=0
+          host_uid=$(id -u)
+          host_gid=$(id -g)
+          if [ "$status" -eq 0 ]; then
+            docker run --rm -e HOST_UID="$host_uid" -e HOST_GID="$host_gid" -v "$GITHUB_WORKSPACE:/workspace" -w /workspace/packaging/arch archlinux:base-devel bash -euc '
+              useradd -m packagebuilder
+              chown -R packagebuilder:packagebuilder .
+              su packagebuilder -c "makepkg -f --nodeps --noconfirm"
+              chown "$HOST_UID:$HOST_GID" . ./*.pkg.tar.zst
+            ' > /tmp/arch-build.log 2>&1
+            docker_status=$?
+            status=$docker_status
+          fi
+          cat /tmp/arch-build.log 2>/dev/null || true
+          package_files=$(find packaging/arch -maxdepth 1 -name '*.pkg.tar.zst' -printf '%f,' 2>/dev/null)
+          if [ "$status" -eq 0 ]; then
+            mkdir -p release && mv packaging/arch/kastrava-*.pkg.tar.zst release/
+            status=$?
+          fi
+          if [ "$status" -ne 0 ]; then
+            detail="docker=$docker_status; files=$package_files; $(tail -c 180 /tmp/arch-build.log 2>/dev/null | tr '\n' ' ' | tr -cd '[:print:]')"
+            echo "status=$status" >> "$GITHUB_OUTPUT"
+            echo "detail=$detail" >> "$GITHUB_OUTPUT"
+            echo "Arch build failed (exit $status): $detail"
+          fi
+          exit 0
+      - name: Report Arch packaging failure
+        if: steps.arch-build.outputs.status != ''
+        uses: actions/github-script@v7
+        env:
+          ARCH_FAILURE_STATUS: ${{ steps.arch-build.outputs.status }}
+          ARCH_FAILURE_DETAIL: ${{ steps.arch-build.outputs.detail }}
+        with:
+          script: |
+            const fs = require('fs');
+            const log = fs.existsSync('/tmp/arch-build.log') ? fs.readFileSync('/tmp/arch-build.log', 'utf8') : '(no Arch build log created)';
+            await github.rest.checks.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              name: 'Arch packaging diagnostics',
+              head_sha: context.sha,
+              status: 'completed',
+              conclusion: 'failure',
+              output: {
+                title: `Arch package failed (exit ${process.env.ARCH_FAILURE_STATUS})`,
+                summary: process.env.ARCH_FAILURE_DETAIL || 'No short failure detail available.',
+                text: log,
+              },
+            });
+            core.setFailed(`Arch packaging failed: ${process.env.ARCH_FAILURE_DETAIL || 'see diagnostic check run'}`);
+      - name: Upload Arch build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arch-build-diagnostics
+          path: /tmp/arch-build.log
+          if-no-files-found: warn
       - name: Create release directory structure
         run: |
           mkdir -p release
@@ -113,6 +184,9 @@ jobs:
           name: Kastrava-linux
           path: |
             release/*.AppImage
+            release/*.deb
+            release/*.rpm
+            release/*.pkg.tar.zst
             release/latest-linux.yml
             release/*.blockmap
           if-no-files-found: error
@@ -121,7 +195,7 @@ jobs:
         run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
 
   macos:
-    if: ${{ inputs.build_macos != 'false' }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_macos }}
     runs-on: macos-latest
     timeout-minutes: 60
     outputs:
@@ -162,7 +236,7 @@ jobs:
         run: echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
 
   android:
-    if: ${{ inputs.build_android != 'false' }}
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_android }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
@@ -207,15 +281,17 @@ jobs:
   publish:
     needs: [windows, linux, macos, android]
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.release_version != '')
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
       - uses: softprops/action-gh-release@v2
         with:
-          name: Kastrava ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
+          name: Kastrava ${{ inputs.release_version || github.ref_name }}
+          tag_name: ${{ inputs.release_version || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          overwrite_files: true
           files: |
             artifacts/Kastrava-win/*
             artifacts/Kastrava-linux/*
