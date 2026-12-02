@@ -1,12 +1,12 @@
 {
-  "version": "102.0.1",
+  "version": "102.0.2",
   "codename": "Freedom Edition",
   "channel": "stable",
-  "url": "https://kastrava.in/dl/kastrava_102.0.1_amd64.deb",
-  "notes": "Kastrava 102.0.1 'Freedom Edition' \u2014 All premium features are now free forever. Browser is completely open with no premium tiers. Added Chrome extension support. All privacy features unlocked for all users.",
+  "url": "https://kastrava.in/dl/kastrava_102.0.2_amd64.deb",
+  "notes": "Kastrava 102.0.2 'Freedom Edition' \u2014 All premium features are now free forever. Browser is completely open with no premium tiers. Added Chrome extension support. All privacy features unlocked for all users.",
   "date": "2026-11-27",
   "minimum": "26.0.0",
-  "version_code": 1020001,
-  "apk_url": "https://kastrava.in/dl/Kastrava-102.0.1.apk",
+  "version_code": 1020002,
+  "apk_url": "https://kastrava.in/dl/Kastrava-102.0.2.apk",
   "apk_size": 8659812
 }

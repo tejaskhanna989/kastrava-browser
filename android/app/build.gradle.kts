@@ -12,8 +12,8 @@ android {
         minSdk = 26
         targetSdk = 34
         // Mirrors the desktop release version.
-        versionCode = 1020001
-        versionName = "102.0.1"
+        versionCode = 1020002
+        versionName = "102.0.2"
     }
 
     flavorDimensions += "market"
