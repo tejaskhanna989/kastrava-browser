@@ -251,7 +251,7 @@ body.no-bookmarks #bm-bar{display:none!important}
 .modal-overlay.visible{display:flex}
 .modal-box{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);width:90%;max-width:480px;padding:24px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.4)}
 /* Windows-11-style OOBE: soft light wash, clean card, friendly filled art */
-.setup-wizard{position:fixed;inset:0;z-index:500;background:linear-gradient(160deg,#eaf1fb 0%,#dce8f8 45%,#eef3fb 100%);display:none;align-items:center;justify-content:center;overflow:hidden;color:#1b2733}
+.setup-wizard{position:fixed;inset:0;z-index:500;background:linear-gradient(160deg,#eaf1fb 0%,#dce8f8 45%,#eef3fb 100%);display:none;align-items:center;justify-content:center;overflow-y:auto;overflow-x:hidden;padding:16px 0;color:#1b2733}
 .setup-card{position:relative;z-index:1}
 .setup-ambient{position:absolute;inset:0;pointer-events:none;z-index:0}
 .setup-ambient .orb{position:absolute;border-radius:50%;filter:blur(60px)}
@@ -263,7 +263,7 @@ body.no-bookmarks #bm-bar{display:none!important}
 @keyframes setupCardIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
 .setup-wizard.visible .setup-card{animation:setupCardIn .45s cubic-bezier(.2,.9,.25,1)}
 .setup-wizard.visible{display:flex}
-.setup-card{width:94%;max-width:760px;text-align:center;padding:40px 44px 28px;background:#fff;border-radius:16px;box-shadow:0 12px 46px rgba(27,39,64,.14),0 2px 8px rgba(27,39,64,.06);color:#1b2733}
+.setup-card{width:94%;max-width:760px;max-height:calc(100vh - 32px);overflow-y:auto;margin-block:auto;text-align:center;padding:40px 44px 28px;background:#fff;border-radius:16px;box-shadow:0 12px 46px rgba(27,39,64,.14),0 2px 8px rgba(27,39,64,.06);color:#1b2733}
 .setup-card>*{animation:setupIn .3s ease}
 @keyframes setupIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .setup-grid{display:flex;gap:36px;align-items:center;justify-content:center;text-align:left;margin:6px 0 4px}
@@ -286,6 +286,7 @@ body.no-bookmarks #bm-bar{display:none!important}
 .setup-eng{padding:16px;border:1px solid #dfe5ec;border-radius:12px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:#1b2733;transition:all .16s;font-family:inherit;text-align:left}
 .setup-eng:hover{border-color:#1a73e8;box-shadow:0 4px 14px rgba(26,115,232,.12)}
 .setup-engines{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.setup-theme-list{max-height:min(34vh,260px);overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:2px 7px 2px 0;scrollbar-width:thin;scrollbar-color:#b8c6d8 transparent}
 .setup-eng.sel{border-color:#1a73e8;background:#eef4fe;box-shadow:0 0 0 1px #1a73e8}
 .setup-eng small{display:block;font-weight:400;color:#7a8798;font-size:11.5px;margin-top:3px}
 .setup-btn{padding:10px 30px;border:none;border-radius:8px;background:#1a73e8;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .16s}
@@ -1832,7 +1833,7 @@ function renderSetup(){
     var tl=LIGHT_THEMES.map(function(t,i){return {v:"light-"+i,n:t.n,d:"Light",c:t.bg};});
     var all=th.concat(tl);
     var sw=all.map(function(o){return '<button class="setup-eng'+(setupThemeKey===o.v?' sel':'')+'" data-v="'+o.v+'"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:'+o.c+';border:1px solid var(--c-border);vertical-align:-2px;margin-right:8px"></span>'+o.n+'<small>'+o.d+'</small></button>';}).join("");
-    c.innerHTML=dots+grid(ART_THEME,'<div class="setup-name" style="font-size:23px">Theme</div><div class="setup-sub">Pick your look. Clean white is the default.</div><div class="setup-preview"><div class="setup-pv-tab"></div><div class="setup-pv-tab active"></div><div class="setup-pv-url"></div></div><div class="setup-engines">'+sw+'</div>',CONTINUE);
+    c.innerHTML=dots+grid(ART_THEME,'<div class="setup-name" style="font-size:23px">Theme</div><div class="setup-sub">Pick your look. Clean white is the default.</div><div class="setup-preview"><div class="setup-pv-tab"></div><div class="setup-pv-tab active"></div><div class="setup-pv-url"></div></div><div class="setup-engines setup-theme-list">'+sw+'</div>',CONTINUE);
     c.querySelectorAll(".setup-eng").forEach(function(b){b.addEventListener("click",function(){setupThemeKey=b.dataset.v;try{applyThemeKey(setupThemeKey);}catch(e){}c.querySelectorAll(".setup-eng").forEach(function(x){x.classList.toggle("sel",x===b);});});});
     setupBindNav(3);
   }else if(setupStep===3){
