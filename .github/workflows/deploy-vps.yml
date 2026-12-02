@@ -1,0 +1,97 @@
+name: Deploy Kastrava website and release downloads to VPS
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub release tag whose downloads should be published
+        required: true
+        type: string
+        default: v102.0.1
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || inputs.release_tag }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out website source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Validate deployment settings
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_WEBROOT: ${{ secrets.VPS_WEBROOT }}
+          VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo 'Release tag must look like v102.0.1.' >&2; exit 1; }
+          [[ "$VPS_HOST" =~ ^[A-Za-z0-9.-]+$ ]] || { echo 'Configure the VPS_HOST repository secret (hostname or IP).' >&2; exit 1; }
+          [[ "$VPS_USER" =~ ^[A-Za-z0-9._-]+$ ]] || { echo 'Configure the VPS_USER repository secret.' >&2; exit 1; }
+          [[ "$VPS_WEBROOT" =~ ^/[A-Za-z0-9._/-]+$ && ! "$VPS_WEBROOT" =~ (^|/)\.\.(/|$) ]] || { echo 'VPS_WEBROOT must be an absolute path without .. segments.' >&2; exit 1; }
+          [[ -n "$VPS_SSH_PRIVATE_KEY" ]] || { echo 'Configure the VPS_SSH_PRIVATE_KEY repository secret.' >&2; exit 1; }
+          [[ -n "$VPS_KNOWN_HOSTS" ]] || { echo 'Configure VPS_KNOWN_HOSTS with the independently verified SSH host key.' >&2; exit 1; }
+
+      - name: Download and validate release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          deploy="$RUNNER_TEMP/kastrava-vps-deploy"
+          mkdir -p "$deploy/site" "$deploy/dl"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$deploy/dl"
+          required=(
+            "kastrava-${version}-1-x86_64.pkg.tar.zst"
+            "kastrava_${version}_amd64.deb"
+            "kastrava-${version}.x86_64.rpm"
+            "Kastrava-${version}.AppImage"
+            "Kastrava-Setup-${version}.exe"
+            "Kastrava-${version}.exe"
+            "Kastrava-${version}.apk"
+            "Kastrava-${version}.dmg"
+            "Kastrava-${version}-arm64.dmg"
+          )
+          for asset in "${required[@]}"; do
+            test -s "$deploy/dl/$asset" || { echo "Release asset missing: $asset" >&2; exit 1; }
+          done
+          node scripts/prepare-vps-site.js "$version" site "$deploy/site" "$deploy/dl/Kastrava-${version}.apk"
+          printf '%s\n' "$deploy" > "$RUNNER_TEMP/kastrava-deploy-dir"
+
+      - name: Configure verified SSH access
+        env:
+          VPS_SSH_PRIVATE_KEY: ${{ secrets.VPS_SSH_PRIVATE_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VPS_SSH_PRIVATE_KEY" > "$RUNNER_TEMP/vps_deploy_key"
+          chmod 600 "$RUNNER_TEMP/vps_deploy_key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$RUNNER_TEMP/vps_deploy_key" >/dev/null
+
+      - name: Publish site and downloads
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_WEBROOT: ${{ secrets.VPS_WEBROOT }}
+        run: |
+          set -euo pipefail
+          target="$VPS_USER@$VPS_HOST"
+          deploy="$(cat "$RUNNER_TEMP/kastrava-deploy-dir")"
+          ssh -i "$RUNNER_TEMP/vps_deploy_key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes "$target" "mkdir -p -- '$VPS_WEBROOT/dl'"
+          rsync -az -e "ssh -i $RUNNER_TEMP/vps_deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" -- "$deploy/site/" "$target:$VPS_WEBROOT/"
+          rsync -az -e "ssh -i $RUNNER_TEMP/vps_deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes" -- "$deploy/dl/" "$target:$VPS_WEBROOT/dl/"
+          echo "Published $RELEASE_TAG website and release assets to $VPS_HOST:$VPS_WEBROOT"
