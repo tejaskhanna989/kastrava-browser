@@ -61,7 +61,7 @@ Follow this document exactly. Work in `/home/tejas/Projects/antersurf`.
   word-by-word rendering. Short imperative button labels; sentence-case.
 - Privacy/security terminology: use the standard terms of the target
   language (the ones Chromium/Firefox use there when such exist).
-- **Never translate**: Kastrava, KastravaSearch, Premium, GPL, GPLv3,
+- **Never translate**: Kastrava, DuckDuckGo, Premium, GPL, GPLv3,
   Chromium, Electron, DevTools, Razorpay, PayPal, DuckDuckGo, Brave,
   Ecosia, GitHub, Localhost (as in "Localhost Dashboard" keep the technical
   word, translate "Dashboard"), URLs, e-mail addresses, file names,

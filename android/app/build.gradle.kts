@@ -11,9 +11,9 @@ android {
         applicationId = "in.kastrava.browser"
         minSdk = 26
         targetSdk = 34
-        // Mirrors the desktop release: 101.9.3.
-        versionCode = 1019003
-        versionName = "101.9.3"
+        // Mirrors the desktop release version.
+        versionCode = 1020100
+        versionName = "102.1.0"
     }
 
     flavorDimensions += "market"
@@ -25,10 +25,9 @@ android {
             dimension = "market"
             applicationId = "in.kastrava.browser"
             // International: follow the device language, sideload self-update
-            // on, and let KastravaSearch auto-detect the result language.
+            // on, and let DuckDuckGo auto-detect the result language.
             buildConfigField("String", "DEFAULT_LANG", "\"system\"")
             buildConfigField("boolean", "SELF_UPDATE", "true")
-            buildConfigField("String", "SEARCH_LANG", "\"\"")
             buildConfigField("boolean", "FORCE_RU", "false")
             buildConfigField("String", "UPDATE_FEED", "\"https://kastrava.in/version.json\"")
         }
@@ -43,7 +42,6 @@ android {
             applicationId = "in.kastrava.browser.ru"
             buildConfigField("String", "DEFAULT_LANG", "\"ru\"")
             buildConfigField("boolean", "SELF_UPDATE", "true")
-            buildConfigField("String", "SEARCH_LANG", "\"ru\"")
             buildConfigField("boolean", "FORCE_RU", "true")
             buildConfigField("String", "UPDATE_FEED", "\"https://kastrava.in/ru-version.json\"")
         }

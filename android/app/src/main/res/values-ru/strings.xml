@@ -39,8 +39,6 @@
     <string name="checking_key">Проверка ключа аккаунта…</string>
     <string name="activating">Активация…</string>
     <string name="stopping">Остановка Premium…</string>
-
-    <string name="search_premium_only">Этот поиск — для Premium</string>
     <string name="applies_to_tabs">Применится к вкладкам</string>
     <string name="up_to_date">Установлена последняя версия.</string>
     <string name="checking">Проверка…</string>

@@ -39,8 +39,6 @@
     <string name="checking_key">กำลังตรวจสอบคีย์บัญชี…</string>
     <string name="activating">กำลังเปิดใช้งาน…</string>
     <string name="stopping">กำลังหยุด Premium…</string>
-
-    <string name="search_premium_only">ฟีเจอร์ค้นหานี้เป็นของ Premium</string>
     <string name="applies_to_tabs">มีผลกับแท็บ</string>
     <string name="up_to_date">เป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="checking">กำลังตรวจสอบ...</string>

@@ -39,8 +39,6 @@
     <string name="checking_key">계정 키 확인 중…</string>
     <string name="activating">활성화 중…</string>
     <string name="stopping">Premium 중단 중…</string>
-
-    <string name="search_premium_only">이 검색은 Premium 기능입니다</string>
     <string name="applies_to_tabs">탭에 적용됩니다</string>
     <string name="up_to_date">최신 버전입니다.</string>
     <string name="checking">확인 중...</string>

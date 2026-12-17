@@ -39,8 +39,6 @@
     <string name="checking_key">جارٍ التحقق من مفتاح الحساب…</string>
     <string name="activating">جارٍ التفعيل…</string>
     <string name="stopping">جارٍ إيقاف Premium…</string>
-
-    <string name="search_premium_only">هذه الميزة من Premium</string>
     <string name="applies_to_tabs">تُطبَّق على التبويبات</string>
     <string name="up_to_date">أنت على أحدث إصدار.</string>
     <string name="checking">جارٍ التحقق...</string>

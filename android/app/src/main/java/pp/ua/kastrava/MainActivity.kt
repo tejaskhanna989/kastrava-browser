@@ -729,10 +729,9 @@ class MainActivity : AppCompatActivity() {
     // ----- navigation -----
 
     private fun engineUrl(): (String) -> String {
-        val premium = app.license.status().activated
         val engine = app.prefs.engine
         val custom = app.prefs.customEngine
-        return { q -> Prefs.searchUrl(engine, premium, q.ifBlank { "kastrava browser" }, custom) }
+        return { q -> Prefs.searchUrl(engine, q.ifBlank { "kastrava browser" }, custom) }
     }
 
     private fun openQuery(input: String) {

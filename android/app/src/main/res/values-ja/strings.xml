@@ -39,8 +39,6 @@
     <string name="checking_key">アカウントのキーを確認中…</string>
     <string name="activating">有効化中…</string>
     <string name="stopping">Premiumを停止中…</string>
-
-    <string name="search_premium_only">この検索はPremiumの機能です</string>
     <string name="applies_to_tabs">タブに適用されます</string>
     <string name="up_to_date">最新です。</string>
     <string name="checking">確認中...</string>

@@ -39,8 +39,6 @@
     <string name="checking_key">Перевірка ключа облікового запису…</string>
     <string name="activating">Активація…</string>
     <string name="stopping">Зупинення Premium…</string>
-
-    <string name="search_premium_only">Цей пошук належить Premium</string>
     <string name="applies_to_tabs">Застосовується до вкладок</string>
     <string name="up_to_date">Останню версію встановлено.</string>
     <string name="checking">Перевірка…</string>
