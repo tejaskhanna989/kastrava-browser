@@ -29,7 +29,7 @@ repository secret** and configure:
 After this workflow is merged into the repository's default branch, open
 **Actions → Deploy Kastrava website and release downloads to VPS → Run
 workflow**, select the default branch, and enter a published tag such as
-`v102.0.1`. Releases published outside Actions also trigger the workflow
+`v102.2.0`. Releases published outside Actions also trigger the workflow
 automatically once it is on the default branch. Releases created by another
 workflow using GitHub's built-in `GITHUB_TOKEN` may not trigger follow-up
 workflows; use **Run workflow** for those releases.

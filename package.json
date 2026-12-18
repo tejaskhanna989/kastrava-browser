@@ -1,7 +1,7 @@
 {
   "name": "kastrava",
   "desktopName": "kastrava",
-  "version": "102.1.0",
+  "version": "102.2.0",
   "description": "Privacy-first browser",
   "author": {
     "name": "Kastrava",
@@ -143,7 +143,7 @@
   },
   "devDependencies": {
     "copy-webpack-plugin": "^14.0.0",
-    "electron": "^44.5.1",
+    "electron": "45.5.0",
     "electron-builder": "^26.15.3",
     "html-webpack-plugin": "^5.6.3",
     "webpack": "^5.108.4",
@@ -154,8 +154,10 @@
     "lzma-native@8.0.6": true
   },
   "dependencies": {
-    "electron-packager": "^17.1.2",
     "electron-updater": "^6.3.0",
     "sql.js": "^1.14.1"
+  },
+  "overrides": {
+    "tar": "^8.1.9"
   }
 }

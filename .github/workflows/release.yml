@@ -23,7 +23,7 @@ on:
         type: boolean
         default: true
       release_version:
-        description: 'Optional tag to publish from this build (e.g. v102.1.0)'
+        description: 'Optional tag to publish from this build (e.g. v102.2.0)'
         type: string
         default: ''
       prerelease:
